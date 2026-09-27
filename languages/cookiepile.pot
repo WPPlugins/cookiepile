@@ -1,0 +1,1220 @@
+# Copyright (C) CookiePile
+# This file is distributed under the same license as the CookiePile plugin.
+#
+# GENERATED FILE - do not edit by hand. Regenerate with:
+#     python3 source/tools/make-pot.py
+# build-cookiepile.sh runs it on every build. Built from the FULL (premium) tree on purpose.
+msgid ""
+msgstr ""
+"Project-Id-Version: CookiePile 0.1.9\n"
+"Report-Msgid-Bugs-To: https://cookiepile.com/support/\n"
+"POT-Creation-Date: 2026-09-27 12:25+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: cookiepile make-pot.py\n"
+"X-Domain: cookiepile\n"
+
+
+#: includes/class-cookiepile-admin.php:189
+msgid "%1$d critical, %2$d warnings"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:211
+msgid "%1$s: new service on the page: %2$s"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:587
+msgid "%d consent recorded on this site."
+msgid_plural "%d consents recorded on this site."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-cookiepile-diagnostics.php:344
+msgid "%s can follow the visitor's choice automatically through the free WP Consent API plugin. Install and activate \"WP Consent API\"; CookiePile registers with it on its own."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:175
+msgid "%s sent a request after the visitor rejected it."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:173
+msgid "%s sent a request before the visitor agreed."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:398
+msgid "(none)"
+msgstr ""
+
+#: includes/class-cookiepile-services.php:76
+msgid "A name and a script address pattern are required."
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:178
+msgid "A tracking tag appears in the page BEFORE the consent default. It may run before it knows the visitor has not agreed. Move that tag below CookiePile, or load it through Google Tag Manager."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:590
+msgid "A visitor can find their consent ID in the cookiepile_consent cookie; search for it here to show what they chose and when."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:601 includes/class-cookiepile-settings.php:41
+msgid "Accept all"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:121
+msgid "Accept button"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-log__premium_only.php:68
+msgid "Accepted all"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro__premium_only.php:125
+msgid "Activate your license"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:494
+msgid "Add a service"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:198
+msgid "Add at least one address of this site."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:504
+msgid "Add service"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:157
+msgid "Adds the consent default to the very top of <head>, before any Google tag, and sends an update when the visitor chooses. Works with gtag.js, Google Tag Manager and Site Kit."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:158
+msgid "Advanced keeps modeled conversions in Google Ads and GA4. Basic sends nothing at all before consent. Your legal advisor can tell you which fits your situation."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:158
+msgid "Advanced: Google tags load, send cookieless signals until consent"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:167
+msgid "After \"Accept all\""
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:180
+msgid "After \"Accept all\", Google tags report consent granted (gcs=G111)."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:181
+msgid "After \"Accept all\", Google tags still report consent denied. The consent update is not reaching them."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:186
+msgid "After \"Accept all\", these services loaded: %s"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:166
+msgid "After \"Reject all\""
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:599
+msgid "Allowed"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-log__premium_only.php:72
+msgid "Allowed marketing"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-log__premium_only.php:71
+msgid "Allowed statistics"
+msgstr ""
+
+#: includes/class-cookiepile-consent-mode.php:160
+msgid "Always on"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:82
+msgid "An email goes out only when something got worse: a new critical finding or a new third-party service."
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:185
+msgid "An optimizer has delayed the CookiePile consent snippet. Exclude \"cookiepile-head\" from JavaScript delay, defer and combine settings in your cache or speed plugin."
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:267
+msgid "Another consent tool is also active: %s. Two banners send conflicting signals. Keep one."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:139
+msgid "Automatic looks for your theme's own accent color in the visitor browser (theme palette first, then a button, then a link) and uses it, picking readable button text to go with it. If it finds nothing, the button color below is used."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:136
+msgid "Automatic reads the page background in the visitor browser and picks a light or dark banner. The button color below is used in every mode."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:136
+msgid "Automatic: light or dark, to match the site"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:139
+msgid "Automatic: match the site"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:135
+msgid "Automatic: the site icon, or the theme logo"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:137
+msgid "Background color"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:89
+msgid "Banner"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:255
+msgid "Banner texts in the site language"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:158
+msgid "Basic: Google tags are blocked until consent"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:165
+msgid "Before any choice"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:167
+msgid "Block known tracking scripts until the visitor consents"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:92
+msgid "Blocking"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:112
+msgid "Bottom"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:599
+msgid "Browser"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:140
+msgid "Button color"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:139
+msgid "Button color source"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:141
+msgid "Button text color"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:90
+msgid "Categories"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:471 includes/class-cookiepile-admin.php:500
+msgid "Category"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:117
+msgid "Center dialog"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:258
+msgid "Check the saved pages"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:81
+msgid "Check these pages every week"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:246
+msgid "Checking pages..."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:535
+msgid "Checks whether your tags really respect the visitor's choice. It reads the page source as an anonymous visitor, then loads the page in your own browser three times (no choice, reject, accept) and watches which tracking requests and cookies appear. Nothing is sent to CookiePile or anyone else."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:599
+msgid "Choice"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-log__premium_only.php:67
+msgid "Choices recorded"
+msgstr ""
+
+#: includes/class-cookiepile-services.php:79
+msgid "Choose a category."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-log__premium_only.php:70
+msgid "Chose per category"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:164
+msgid "Clarity requires a consent signal for visitors from the EEA, UK and Switzerland."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:538
+msgid "Clear this site's tracking cookies in my browser before each run (recommended, otherwise old cookies hide new leaks)"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:268
+msgid "Client-ready report"
+msgstr ""
+
+#: includes/class-cookiepile-consent-mode.php:158
+msgid "Close"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:136
+msgid "Colors"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:171
+msgid "Comma-separated, for example 12, 40. The cookie policy page is always excluded."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:592 includes/class-cookiepile-admin.php:599
+msgid "Consent ID"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:158
+msgid "Consent Mode type"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:95
+msgid "Consent log"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:269
+msgid "Consent log export and statistics"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:262
+msgid "Consent log on your site"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:91
+msgid "Consent signals"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:175
+msgid "Consent version"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:254
+msgid "Cookie banner and preferences dialog, the site icon or theme logo, automatic light or dark colors"
+msgstr ""
+
+#: includes/class-cookiepile-consent-mode.php:155
+msgid "Cookie consent by CookiePile"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:502
+msgid "Cookie names (optional)"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:46
+msgid "Cookie policy"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:125
+msgid "Cookie policy page"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:94
+msgid "Cookie scanner"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:261
+msgid "Cookie scanner and cookie list shortcode"
+msgstr ""
+
+#: includes/class-cookiepile-consent-mode.php:159 includes/class-cookiepile-shortcodes.php:30
+msgid "Cookie settings"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:212 includes/class-cookiepile-admin.php:67
+msgid "CookiePile"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro__premium_only.php:124
+msgid "CookiePile Pro is installed but not activated on this site yet. Activate your license to switch on vendor consent APIs, geo rules, scheduled monitoring and the full consent log tools."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:164
+msgid "CookiePile found new problems on %s:"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:470
+msgid "CookiePile recognizes these services by their script and embed addresses. The list ships with the plugin and grows with updates."
+msgstr ""
+
+#: includes/class-cookiepile-shortcodes.php:78
+msgid "Cookies"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:194
+msgid "Cookies found"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:117
+msgid "Corner box"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:142
+msgid "Corner radius (px)"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:196
+msgid "Could not read the sitemap. Paste the addresses instead."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:168 includes/pro/class-cookiepile-pro-monitor__premium_only.php:293
+msgid "Critical"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:603
+msgid "Custom"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:136
+msgid "Custom background and text colors"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro__premium_only.php:55
+msgid "Custom image address"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro__premium_only.php:61
+msgid "Custom logo address"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:136
+msgid "Dark"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:639
+msgid "Data & backup"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:599
+msgid "Date (UTC)"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:176
+msgid "Delete all CookiePile data when the plugin is deleted"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:318
+msgid "Diagnostics not run yet"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:171
+msgid "Do not show the banner on these page IDs"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:172
+msgid "Do not show the banner to logged-in users with these roles"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:247
+msgid "Done. Reload the page to see the results below."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:271
+msgid "Download report"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:77
+msgid "EU, EEA, UK and Switzerland"
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:243
+msgid "Every known tracking script in the page waits for consent (or is handled by its own consent signal)."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:272
+msgid "Everything in the free version stays free. Pro adds pixel consent, region rules and monitoring for sites that run paid ads or manage clients."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:80
+msgid "Everywhere else"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:644
+msgid "Export settings"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-log__premium_only.php:78
+msgid "Export the log as CSV"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:640
+msgid "Export your settings and added services to a file, or import them on another site. The consent log is never included."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:273
+msgid "Feature"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:129
+msgid "Floating button side"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:143
+msgid "Font size"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:495
+msgid "For a tracking script CookiePile does not know yet. Enter part of its address; CookiePile then holds it back until the category is allowed."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:118
+msgid "For the corner box, bottom is used."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:273
+msgid "Free"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:98
+msgid "Free vs Pro"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:117
+msgid "Full-width bar"
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:209
+msgid "GA4 is loaded directly (gtag.js) and a GTM container is also present. If GTM also sends GA4, events are counted twice."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:77
+msgid "GDPR and ePrivacy require opt-in here."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:257
+msgid "GTM dataLayer event and WP Consent API"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:312
+msgid "Generated by CookiePile. This report checks technical behavior; it is not legal advice."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:127
+msgid "Give \"Reject all\" the same prominence as \"Accept all\""
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:256
+msgid "Google Consent Mode v2 (Basic and Advanced)"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:179
+msgid "Google tags reported consent GRANTED before the visitor agreed (gcs=G111). The consent default is not reaching them."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:178
+msgid "Google tags sent cookieless pings with consent denied (gcs=G100). This is how Advanced Consent Mode should look."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:471
+msgid "Handling"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:66
+msgid "Help us understand how visitors use the site, so we can improve it."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-vendors__premium_only.php:57
+msgid "Holds TikTok events until the visitor allows Marketing (holdConsent, then grantConsent or revokeConsent)."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:649
+msgid "Import settings"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:164
+msgid "In the browser (no choice, reject, accept)"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:251
+msgid "Included"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:171 includes/pro/class-cookiepile-pro-monitor__premium_only.php:296
+msgid "Info"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:79
+msgid "Israel"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:173
+msgid "Keep a consent log on this site"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:174
+msgid "Keep log entries for (days)"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:469
+msgid "Known services"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:193
+msgid "Known services found"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-log__premium_only.php:65
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:311
+msgid "Last diagnostics: %1$d critical (%2$s)"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:268
+msgid "Last run: %s"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:564
+msgid "Last scan: %1$d pages on %2$s."
+msgstr ""
+
+#: includes/class-cookiepile-shortcodes.php:93
+msgid "Last scanned: %s"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:117
+msgid "Layout"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:129
+msgid "Left (right in RTL)"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:136
+msgid "Light"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:125
+msgid "Linked from the banner. The banner is not shown on this page, so visitors can read it first."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:557
+msgid "Load addresses from the sitemap"
+msgstr ""
+
+#: includes/class-cookiepile-consent-mode.php:161
+msgid "Load content"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:554
+msgid "Loads pages of your site in your browser with every category allowed and lists the services and cookies it finds. The result feeds the [cookiepile_cookie_list] shortcode for your cookie policy page."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-vendors__premium_only.php:56
+msgid "Loads the pixel with consent revoked and grants it when the visitor allows Marketing. Works with pixels added by Facebook for WooCommerce, PixelYourSite, GTM or a pasted snippet."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:479
+msgid "Loads, follows consent signals"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:135
+msgid "Logo"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:467 includes/class-cookiepile-settings.php:67
+msgid "Marketing"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:154
+msgid "Marketing: description"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:153
+msgid "Marketing: name"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:120
+msgid "Message"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-vendors__premium_only.php:56
+msgid "Meta Pixel consent API"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:265
+msgid "Meta and TikTok pixel consent APIs"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:258
+msgid "Microsoft UET and Clarity consent"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:94
+msgid "Monitoring"
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:198
+msgid "More than one GA4 measurement id on the page: %s. If this is not intentional, two plugins may be adding Google Analytics."
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:202
+msgid "More than one Google Tag Manager container: %s. Make sure each one is supposed to be there."
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:206
+msgid "More than one Meta pixel: %s. Duplicate pixels double-count events."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:499
+msgid "Name"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:464 includes/class-cookiepile-settings.php:69
+msgid "Necessary"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:148
+msgid "Necessary: description"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:147
+msgid "Necessary: name"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:477
+msgid "Never blocked"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:74
+msgid "No banner"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:606
+msgid "No entries yet."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:135
+msgid "No logo"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:261
+msgid "No monitoring runs yet."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:184
+msgid "No tracking requests or cookies after \"Reject all\"."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:183
+msgid "No tracking requests or cookies before a choice."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:182
+msgid "No tracking requests were seen in your browser. Some plugins hide tags from logged-in administrators; the page source check above covers those."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:252
+msgid "Not included"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:170 includes/pro/class-cookiepile-pro-monitor__premium_only.php:295
+msgid "OK"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:176
+msgid "Off by default, so deleting and reinstalling never loses your settings or your consent log."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:144
+msgid "Off by default. Nothing is shown to your visitors unless you switch this on. It appears only inside the preferences dialog, never on the banner itself."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:76
+msgid "Off: everyone gets opt-in, the strictest and safest choice."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:371
+msgid "On"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:80
+msgid "One address per line. Include the pages that matter: home, a landing page, checkout, thank-you page."
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:94
+msgid "Only pages of this site can be checked."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:171
+msgid "Open CookiePile > Tracking Diagnostics to see the details:"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:72
+msgid "Opt-in: ask first, nothing optional before consent"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:73
+msgid "Opt-out: notice, allowed until the visitor objects"
+msgstr ""
+
+#: includes/class-cookiepile-shortcodes.php:81
+msgid "Other"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:163
+msgid "Page source (as an anonymous visitor)"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:536
+msgid "Page to check"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:80
+msgid "Pages to monitor"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:555
+msgid "Pages to scan (one address per line)"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:501
+msgid "Part of a script address, not code."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:161
+msgid "Pass ad click info through URLs while cookies are denied (url_passthrough)"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-vendors__premium_only.php:69
+msgid "Pixels"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:126
+msgid "Policy link text"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:118
+msgid "Position"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:465 includes/class-cookiepile-settings.php:43 includes/class-cookiepile-settings.php:63
+msgid "Preferences"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:123
+msgid "Preferences button"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:150
+msgid "Preferences: description"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:149
+msgid "Preferences: name"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:270
+msgid "Priority email support"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:273 includes/pro/class-cookiepile-pro__premium_only.php:121
+msgid "Pro"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro__premium_only.php:78
+msgid "Pro active"
+msgstr ""
+
+#: includes/class-cookiepile-shortcodes.php:78
+msgid "Provider"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:162
+msgid "Push a cookiepile_consent_update event to the dataLayer"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:175
+msgid "Raise this number when your cookie use changes. Every visitor is asked again."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:127
+msgid "Recommended. EU regulators and the Israeli Privacy Protection Authority treat a hidden or weaker reject option as a dark pattern."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:160
+msgid "Redact ads data while ad_storage is denied (ads_data_redaction)"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:599
+msgid "Region"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:266
+msgid "Region rules and Global Privacy Control"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:93
+msgid "Regions"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:602 includes/class-cookiepile-settings.php:42
+msgid "Reject all"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:122
+msgid "Reject button"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-log__premium_only.php:69
+msgid "Rejected all"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:64
+msgid "Remember choices you make, such as language or region."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:488
+msgid "Remove"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:168
+msgid "Replace blocked video and map embeds with a click-to-load placeholder"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:70
+msgid "Required for the site to work. These cannot be switched off."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:129
+msgid "Right (left in RTL)"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:162 includes/class-cookiepile-admin.php:539
+msgid "Run diagnostics"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:259
+msgid "Run now"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:161
+msgid "Running..."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:124
+msgid "Save button"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:355
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:44
+msgid "Save choices"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:558
+msgid "Scan"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:192
+msgid "Scan finished and saved. The [cookiepile_cookie_list] shortcode now shows these results."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:191
+msgid "Scanning page %1$d of %2$d..."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:501
+msgid "Script address contains"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:259
+msgid "Script and embed blocking"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:167
+msgid "Scripts from the services listed below are held back until their category is allowed. In Advanced Consent Mode, Google and Microsoft tags are not blocked, because they respect the consent signals themselves."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:593
+msgid "Search"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:289
+msgid "See Pro plans"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:157
+msgid "Send Google Consent Mode v2 signals"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:163
+msgid "Send Microsoft Advertising (UET) consent"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:164
+msgid "Send Microsoft Clarity consent (ConsentV2)"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:82
+msgid "Send alerts to"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:471 includes/class-cookiepile-shortcodes.php:78
+msgid "Service"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:221
+msgid "Service removed."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:220
+msgid "Service saved."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:43 includes/class-cookiepile-admin.php:96
+msgid "Settings"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:263
+msgid "Settings export and import"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:648
+msgid "Settings file"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:219
+msgid "Settings imported."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:218
+msgid "Settings saved."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:144
+msgid "Show a small \"Cookie consent by CookiePile\" line in the preferences dialog"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:128
+msgid "Show a small floating button so visitors can change their choice"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:135
+msgid "Shown on the banner and in the preferences dialog. The small floating button always shows the cookie icon."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:135
+msgid "Site icon"
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:326
+msgid "Speed plugins active: %s. If they delay or combine JavaScript, exclude \"cookiepile-head\" and \"cookiepile.js\" from those features, then clear their cache."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:291
+msgid "Start a 14-day free trial"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:466 includes/class-cookiepile-settings.php:65
+msgid "Statistics"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:152
+msgid "Statistics: description"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:151
+msgid "Statistics: name"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:173
+msgid "Stores a random consent ID, the choice, the policy version, the date and a salted hash of a shortened IP address. Nothing is sent anywhere."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:138
+msgid "Text color"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:222
+msgid "That did not work. Check the form and try again."
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:167
+msgid "The CookiePile consent snippet is missing from the page. A page cache may be serving an old copy (clear it), or an optimizer removed the script."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:79
+msgid "The Privacy Protection Authority's 2026 position points to active, informed consent. Opt-in is the cautious choice."
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:180
+msgid "The consent default is printed before the first tracking tag."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:135
+msgid "The cookie icon"
+msgstr ""
+
+#: includes/class-cookiepile-shortcodes.php:42
+msgid "The cookie list has not been generated yet."
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:131
+msgid "The page could not be fetched from the server: %s. The browser check below still runs."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:187
+msgid "The page could not be loaded in a frame (it may send X-Frame-Options or a Content-Security-Policy that blocks framing). The page source check still ran."
+msgstr ""
+
+#: includes/class-cookiepile-services.php:83
+msgid "The pattern must be part of a script address, for example cdn.example.com/track.js."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:293
+msgid "The trial needs no card. Plans for 1, 5 or 20 sites, monthly or yearly."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:135
+msgid "Theme logo"
+msgstr ""
+
+#: includes/class-cookiepile-diagnostics.php:241
+msgid "These scripts are in the page and are NOT waiting for consent: %s. Clear your page cache; if they persist, a plugin prints them in a way CookiePile cannot rewrite. Check that script blocking is on."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:195
+msgid "Third-party addresses CookiePile does not know yet (add them under Blocking if they track visitors)"
+msgstr ""
+
+#: includes/class-cookiepile-consent-mode.php:163
+msgid "This content is blocked until you allow %s cookies."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-vendors__premium_only.php:57
+msgid "TikTok Pixel consent API"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:119
+msgid "Title"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:113
+msgid "Top"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:260 includes/class-cookiepile-admin.php:93
+msgid "Tracking Diagnostics"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:301 includes/pro/class-cookiepile-pro-monitor__premium_only.php:303
+msgid "Tracking consent report"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:177
+msgid "Tracking cookies were set without consent: %s"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:81
+msgid "Treat a Global Privacy Control signal as an objection to marketing in opt-out regions"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:78
+msgid "United States"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-geo__premium_only.php:76
+msgid "Use different rules per region"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:162
+msgid "Use it as a trigger in Google Tag Manager. The event carries cookiepile_statistics, cookiepile_marketing and cookiepile_preferences as true or false."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:139
+msgid "Use the button color below"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:68
+msgid "Used to show relevant ads and measure how well they work."
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro__premium_only.php:62
+msgid "Used when the logo is set to a custom image. A square image works best."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:599
+msgid "Version"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:321
+msgid "WP Consent API connected"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:322
+msgid "WP Consent API not installed"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:481
+msgid "Waits for consent"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:169 includes/pro/class-cookiepile-pro-monitor__premium_only.php:294
+msgid "Warning"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:40
+msgid "We use cookies to run this site, measure traffic and improve our marketing. Choose which ones you allow. You can change your mind at any time."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:39
+msgid "We value your privacy"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:267
+msgid "Weekly monitoring with email alerts"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:128
+msgid "Withdrawing consent must be as easy as giving it. If you turn this off, add the [cookiepile_preferences] shortcode to your footer."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:440 includes/pro/class-cookiepile-pro-log__premium_only.php:86 includes/pro/class-cookiepile-pro-monitor__premium_only.php:286
+msgid "You do not have permission to do that."
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:264
+msgid "Your own image as the banner logo"
+msgstr ""
+
+#: includes/pro/class-cookiepile-pro-monitor__premium_only.php:174
+msgid "[%s] CookiePile tracking alert"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:616
+msgid "necessary only"
+msgstr ""
+
+#: includes/class-cookiepile-admin.php:197
+msgid "unknown"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:159
+msgid "wait_for_update (ms)"
+msgstr ""

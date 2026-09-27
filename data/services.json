@@ -1,0 +1,973 @@
+{
+ "version": 1,
+ "services": [
+  {
+   "id": "google-analytics",
+   "name": "Google Analytics 4",
+   "vendor": "Google",
+   "category": "statistics",
+   "signal": "google",
+   "src": [
+    "googletagmanager.com/gtag/js?id=G-",
+    "google-analytics.com/analytics.js",
+    "google-analytics.com/ga.js"
+   ],
+   "inline": [
+    "gtag('config', 'G-",
+    "gtag(\"config\", \"G-",
+    "gtag('config','G-",
+    "gtag(\"config\",\"G-"
+   ],
+   "hosts": [
+    "google-analytics.com",
+    "analytics.google.com",
+    "region1.google-analytics.com"
+   ],
+   "cookies": [
+    "^_ga$",
+    "^_ga_",
+    "^_gid$",
+    "^_gat"
+   ],
+   "privacy": "https://policies.google.com/privacy",
+   "iframe": []
+  },
+  {
+   "id": "google-tag-manager",
+   "name": "Google Tag Manager",
+   "vendor": "Google",
+   "category": "statistics",
+   "signal": "google",
+   "src": [
+    "googletagmanager.com/gtm.js"
+   ],
+   "inline": [
+    "googletagmanager.com/gtm.js",
+    "GTM-"
+   ],
+   "hosts": [
+    "www.googletagmanager.com"
+   ],
+   "cookies": [],
+   "privacy": "https://policies.google.com/privacy",
+   "iframe": []
+  },
+  {
+   "id": "google-ads",
+   "name": "Google Ads",
+   "vendor": "Google",
+   "category": "marketing",
+   "signal": "google",
+   "src": [
+    "googletagmanager.com/gtag/js?id=AW-",
+    "googleadservices.com/pagead/conversion",
+    "googleads.g.doubleclick.net"
+   ],
+   "inline": [
+    "gtag('config', 'AW-",
+    "gtag(\"config\", \"AW-",
+    "gtag('config','AW-"
+   ],
+   "hosts": [
+    "googleadservices.com",
+    "googleads.g.doubleclick.net",
+    "www.google.com/pagead",
+    "ad.doubleclick.net"
+   ],
+   "cookies": [
+    "^_gcl_",
+    "^IDE$",
+    "^test_cookie$"
+   ],
+   "privacy": "https://policies.google.com/privacy",
+   "iframe": []
+  },
+  {
+   "id": "google-adsense",
+   "name": "Google AdSense",
+   "vendor": "Google",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+   ],
+   "inline": [
+    "adsbygoogle"
+   ],
+   "hosts": [
+    "pagead2.googlesyndication.com"
+   ],
+   "cookies": [
+    "^__gads$",
+    "^__gpi$"
+   ],
+   "privacy": "https://policies.google.com/privacy",
+   "iframe": []
+  },
+  {
+   "id": "google-maps",
+   "name": "Google Maps",
+   "vendor": "Google",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "maps.googleapis.com/maps/api/js"
+   ],
+   "inline": [],
+   "iframe": [
+    "google.com/maps/embed",
+    "maps.google.com/maps"
+   ],
+   "hosts": [
+    "maps.googleapis.com",
+    "maps.gstatic.com"
+   ],
+   "cookies": [],
+   "privacy": "https://policies.google.com/privacy"
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "vendor": "Google",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "youtube.com/iframe_api",
+    "youtube.com/player_api"
+   ],
+   "inline": [],
+   "iframe": [
+    "youtube.com/embed",
+    "youtube-nocookie.com/embed"
+   ],
+   "hosts": [
+    "www.youtube.com",
+    "youtube.com",
+    "i.ytimg.com"
+   ],
+   "cookies": [
+    "^YSC$",
+    "^VISITOR_INFO1_LIVE$"
+   ],
+   "privacy": "https://policies.google.com/privacy"
+  },
+  {
+   "id": "recaptcha",
+   "name": "Google reCAPTCHA",
+   "vendor": "Google",
+   "category": "necessary",
+   "signal": null,
+   "src": [
+    "google.com/recaptcha",
+    "gstatic.com/recaptcha"
+   ],
+   "inline": [],
+   "hosts": [
+    "www.google.com/recaptcha",
+    "www.gstatic.com/recaptcha"
+   ],
+   "cookies": [
+    "^_GRECAPTCHA$"
+   ],
+   "privacy": "https://policies.google.com/privacy",
+   "iframe": []
+  },
+  {
+   "id": "meta-pixel",
+   "name": "Meta Pixel",
+   "vendor": "Meta",
+   "category": "marketing",
+   "signal": "meta",
+   "src": [
+    "connect.facebook.net/en_US/fbevents.js",
+    "connect.facebook.net/signals"
+   ],
+   "inline": [
+    "fbevents.js",
+    "fbq('init'",
+    "fbq(\"init\""
+   ],
+   "hosts": [
+    "connect.facebook.net",
+    "www.facebook.com/tr",
+    "facebook.com/tr"
+   ],
+   "cookies": [
+    "^_fbp$",
+    "^_fbc$",
+    "^fr$"
+   ],
+   "privacy": "https://www.facebook.com/privacy/policy/",
+   "iframe": []
+  },
+  {
+   "id": "facebook-sdk",
+   "name": "Facebook social plugins",
+   "vendor": "Meta",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "connect.facebook.net/",
+    "sdk.js#xfbml"
+   ],
+   "inline": [],
+   "iframe": [
+    "facebook.com/plugins/"
+   ],
+   "hosts": [
+    "connect.facebook.net"
+   ],
+   "cookies": [],
+   "privacy": "https://www.facebook.com/privacy/policy/"
+  },
+  {
+   "id": "instagram",
+   "name": "Instagram embeds",
+   "vendor": "Meta",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "instagram.com/embed.js"
+   ],
+   "inline": [],
+   "iframe": [
+    "instagram.com/p/",
+    "instagram.com/reel/"
+   ],
+   "hosts": [
+    "www.instagram.com"
+   ],
+   "cookies": [],
+   "privacy": "https://privacycenter.instagram.com/policy"
+  },
+  {
+   "id": "tiktok-pixel",
+   "name": "TikTok Pixel",
+   "vendor": "TikTok",
+   "category": "marketing",
+   "signal": "tiktok",
+   "src": [
+    "analytics.tiktok.com/i18n/pixel"
+   ],
+   "inline": [
+    "analytics.tiktok.com",
+    "ttq.load("
+   ],
+   "hosts": [
+    "analytics.tiktok.com"
+   ],
+   "cookies": [
+    "^_ttp$",
+    "^_tt_enable_cookie$"
+   ],
+   "privacy": "https://www.tiktok.com/legal/privacy-policy",
+   "iframe": []
+  },
+  {
+   "id": "linkedin-insight",
+   "name": "LinkedIn Insight Tag",
+   "vendor": "LinkedIn",
+   "category": "marketing",
+   "signal": "linkedin",
+   "src": [
+    "snap.licdn.com/li.lms-analytics/insight.min.js"
+   ],
+   "inline": [
+    "_linkedin_partner_id",
+    "snap.licdn.com"
+   ],
+   "hosts": [
+    "snap.licdn.com",
+    "px.ads.linkedin.com"
+   ],
+   "cookies": [
+    "^li_",
+    "^lidc$",
+    "^bcookie$",
+    "^UserMatchHistory$",
+    "^AnalyticsSyncHistory$"
+   ],
+   "privacy": "https://www.linkedin.com/legal/privacy-policy",
+   "iframe": []
+  },
+  {
+   "id": "pinterest-tag",
+   "name": "Pinterest Tag",
+   "vendor": "Pinterest",
+   "category": "marketing",
+   "signal": "pinterest",
+   "src": [
+    "s.pinimg.com/ct/core.js"
+   ],
+   "inline": [
+    "s.pinimg.com/ct/core.js",
+    "pintrk('load'"
+   ],
+   "hosts": [
+    "s.pinimg.com",
+    "ct.pinterest.com"
+   ],
+   "cookies": [
+    "^_pin_unauth$",
+    "^_pinterest_"
+   ],
+   "privacy": "https://policy.pinterest.com/privacy-policy",
+   "iframe": []
+  },
+  {
+   "id": "x-pixel",
+   "name": "X (Twitter) Pixel",
+   "vendor": "X",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "static.ads-twitter.com/uwt.js",
+    "platform.twitter.com/widgets.js"
+   ],
+   "inline": [
+    "static.ads-twitter.com",
+    "twq('config'",
+    "twq('init'"
+   ],
+   "hosts": [
+    "static.ads-twitter.com",
+    "analytics.twitter.com",
+    "t.co/i/adsct"
+   ],
+   "cookies": [
+    "^personalization_id$",
+    "^muc_ads$"
+   ],
+   "privacy": "https://x.com/privacy",
+   "iframe": []
+  },
+  {
+   "id": "snap-pixel",
+   "name": "Snap Pixel",
+   "vendor": "Snap",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "sc-static.net/scevent.min.js"
+   ],
+   "inline": [
+    "sc-static.net/scevent.min.js",
+    "snaptr('init'"
+   ],
+   "hosts": [
+    "sc-static.net",
+    "tr.snapchat.com"
+   ],
+   "cookies": [
+    "^_scid",
+    "^sc_at$"
+   ],
+   "privacy": "https://values.snap.com/privacy/privacy-policy",
+   "iframe": []
+  },
+  {
+   "id": "reddit-pixel",
+   "name": "Reddit Pixel",
+   "vendor": "Reddit",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "redditstatic.com/ads/pixel.js"
+   ],
+   "inline": [
+    "redditstatic.com/ads/pixel.js",
+    "rdt('init'"
+   ],
+   "hosts": [
+    "www.redditstatic.com",
+    "alb.reddit.com"
+   ],
+   "cookies": [
+    "^_rdt_uuid$"
+   ],
+   "privacy": "https://www.reddit.com/policies/privacy-policy",
+   "iframe": []
+  },
+  {
+   "id": "microsoft-uet",
+   "name": "Microsoft Advertising (UET)",
+   "vendor": "Microsoft",
+   "category": "marketing",
+   "signal": "microsoft",
+   "src": [
+    "bat.bing.com/bat.js"
+   ],
+   "inline": [
+    "bat.bing.com/bat.js"
+   ],
+   "hosts": [
+    "bat.bing.com"
+   ],
+   "cookies": [
+    "^_uetsid$",
+    "^_uetvid$",
+    "^MUID$"
+   ],
+   "privacy": "https://privacy.microsoft.com/privacystatement",
+   "iframe": []
+  },
+  {
+   "id": "microsoft-clarity",
+   "name": "Microsoft Clarity",
+   "vendor": "Microsoft",
+   "category": "statistics",
+   "signal": "microsoft",
+   "src": [
+    "clarity.ms/tag/"
+   ],
+   "inline": [
+    "clarity.ms/tag/"
+   ],
+   "hosts": [
+    "www.clarity.ms",
+    "c.clarity.ms",
+    "c.bing.com"
+   ],
+   "cookies": [
+    "^_clck$",
+    "^_clsk$",
+    "^CLID$",
+    "^ANONCHK$",
+    "^SM$"
+   ],
+   "privacy": "https://privacy.microsoft.com/privacystatement",
+   "iframe": []
+  },
+  {
+   "id": "hotjar",
+   "name": "Hotjar",
+   "vendor": "Hotjar",
+   "category": "statistics",
+   "signal": null,
+   "src": [
+    "static.hotjar.com/c/hotjar-"
+   ],
+   "inline": [
+    "static.hotjar.com",
+    "hjid:"
+   ],
+   "hosts": [
+    "static.hotjar.com",
+    "script.hotjar.com",
+    "in.hotjar.com"
+   ],
+   "cookies": [
+    "^_hj"
+   ],
+   "privacy": "https://www.hotjar.com/legal/policies/privacy/",
+   "iframe": []
+  },
+  {
+   "id": "matomo-cloud",
+   "name": "Matomo (tracking)",
+   "vendor": "Matomo",
+   "category": "statistics",
+   "signal": null,
+   "src": [
+    "matomo.js",
+    "piwik.js",
+    "cdn.matomo.cloud"
+   ],
+   "inline": [
+    "_paq.push(['trackPageView'])",
+    "_paq.push([\"trackPageView\"])"
+   ],
+   "hosts": [
+    "matomo.cloud"
+   ],
+   "cookies": [
+    "^_pk_"
+   ],
+   "privacy": "https://matomo.org/privacy-policy/",
+   "iframe": []
+  },
+  {
+   "id": "plausible",
+   "name": "Plausible Analytics",
+   "vendor": "Plausible",
+   "category": "statistics",
+   "signal": null,
+   "src": [
+    "plausible.io/js/"
+   ],
+   "inline": [],
+   "hosts": [
+    "plausible.io"
+   ],
+   "cookies": [],
+   "privacy": "https://plausible.io/privacy",
+   "iframe": []
+  },
+  {
+   "id": "mixpanel",
+   "name": "Mixpanel",
+   "vendor": "Mixpanel",
+   "category": "statistics",
+   "signal": null,
+   "src": [
+    "cdn.mxpnl.com/libs/mixpanel",
+    "mixpanel-2-latest.min.js"
+   ],
+   "inline": [
+    "mixpanel.init("
+   ],
+   "hosts": [
+    "api-js.mixpanel.com",
+    "cdn.mxpnl.com"
+   ],
+   "cookies": [
+    "^mp_"
+   ],
+   "privacy": "https://mixpanel.com/legal/privacy-policy/",
+   "iframe": []
+  },
+  {
+   "id": "segment",
+   "name": "Segment",
+   "vendor": "Twilio",
+   "category": "statistics",
+   "signal": null,
+   "src": [
+    "cdn.segment.com/analytics.js"
+   ],
+   "inline": [
+    "cdn.segment.com/analytics.js"
+   ],
+   "hosts": [
+    "cdn.segment.com",
+    "api.segment.io"
+   ],
+   "cookies": [
+    "^ajs_"
+   ],
+   "privacy": "https://www.twilio.com/legal/privacy",
+   "iframe": []
+  },
+  {
+   "id": "hubspot",
+   "name": "HubSpot",
+   "vendor": "HubSpot",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "js.hs-scripts.com/",
+    "js.hs-analytics.net",
+    "js.hsforms.net"
+   ],
+   "inline": [
+    "js.hs-scripts.com"
+   ],
+   "hosts": [
+    "js.hs-scripts.com",
+    "js.hs-analytics.net",
+    "track.hubspot.com"
+   ],
+   "cookies": [
+    "^__hstc$",
+    "^hubspotutk$",
+    "^__hssc$",
+    "^__hssrc$"
+   ],
+   "privacy": "https://legal.hubspot.com/privacy-policy",
+   "iframe": []
+  },
+  {
+   "id": "mailchimp",
+   "name": "Mailchimp site tracking",
+   "vendor": "Intuit Mailchimp",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "chimpstatic.com/mcjs-connected/"
+   ],
+   "inline": [
+    "chimpstatic.com/mcjs-connected"
+   ],
+   "hosts": [
+    "chimpstatic.com"
+   ],
+   "cookies": [
+    "^_mcid$"
+   ],
+   "privacy": "https://www.intuit.com/privacy/statement/",
+   "iframe": []
+  },
+  {
+   "id": "klaviyo",
+   "name": "Klaviyo",
+   "vendor": "Klaviyo",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "static.klaviyo.com/onsite/js/klaviyo.js"
+   ],
+   "inline": [
+    "static.klaviyo.com"
+   ],
+   "hosts": [
+    "static.klaviyo.com",
+    "a.klaviyo.com"
+   ],
+   "cookies": [
+    "^__kla_id$"
+   ],
+   "privacy": "https://www.klaviyo.com/legal/privacy-notice",
+   "iframe": []
+  },
+  {
+   "id": "intercom",
+   "name": "Intercom",
+   "vendor": "Intercom",
+   "category": "preferences",
+   "signal": null,
+   "src": [
+    "widget.intercom.io/widget/"
+   ],
+   "inline": [
+    "widget.intercom.io"
+   ],
+   "hosts": [
+    "widget.intercom.io",
+    "api-iam.intercom.io"
+   ],
+   "cookies": [
+    "^intercom-"
+   ],
+   "privacy": "https://www.intercom.com/legal/privacy",
+   "iframe": []
+  },
+  {
+   "id": "tawk",
+   "name": "Tawk.to chat",
+   "vendor": "tawk.to",
+   "category": "preferences",
+   "signal": null,
+   "src": [
+    "embed.tawk.to/"
+   ],
+   "inline": [
+    "embed.tawk.to"
+   ],
+   "hosts": [
+    "embed.tawk.to",
+    "va.tawk.to"
+   ],
+   "cookies": [
+    "^TawkConnectionTime$",
+    "^__tawkuuid$"
+   ],
+   "privacy": "https://www.tawk.to/privacy-policy/",
+   "iframe": []
+  },
+  {
+   "id": "crisp",
+   "name": "Crisp chat",
+   "vendor": "Crisp",
+   "category": "preferences",
+   "signal": null,
+   "src": [
+    "client.crisp.chat/l.js"
+   ],
+   "inline": [
+    "client.crisp.chat"
+   ],
+   "hosts": [
+    "client.crisp.chat"
+   ],
+   "cookies": [
+    "^crisp-client"
+   ],
+   "privacy": "https://crisp.chat/en/privacy/",
+   "iframe": []
+  },
+  {
+   "id": "tidio",
+   "name": "Tidio chat",
+   "vendor": "Tidio",
+   "category": "preferences",
+   "signal": null,
+   "src": [
+    "code.tidio.co/"
+   ],
+   "inline": [],
+   "hosts": [
+    "code.tidio.co"
+   ],
+   "cookies": [],
+   "privacy": "https://www.tidio.com/privacy-policy/",
+   "iframe": []
+  },
+  {
+   "id": "vimeo",
+   "name": "Vimeo",
+   "vendor": "Vimeo",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "player.vimeo.com/api/player.js"
+   ],
+   "inline": [],
+   "iframe": [
+    "player.vimeo.com/video"
+   ],
+   "hosts": [
+    "player.vimeo.com",
+    "vimeocdn.com"
+   ],
+   "cookies": [
+    "^vuid$"
+   ],
+   "privacy": "https://vimeo.com/privacy"
+  },
+  {
+   "id": "spotify",
+   "name": "Spotify embeds",
+   "vendor": "Spotify",
+   "category": "marketing",
+   "signal": null,
+   "src": [],
+   "inline": [],
+   "iframe": [
+    "open.spotify.com/embed"
+   ],
+   "hosts": [
+    "open.spotify.com"
+   ],
+   "cookies": [],
+   "privacy": "https://www.spotify.com/legal/privacy-policy/"
+  },
+  {
+   "id": "soundcloud",
+   "name": "SoundCloud embeds",
+   "vendor": "SoundCloud",
+   "category": "marketing",
+   "signal": null,
+   "src": [],
+   "inline": [],
+   "iframe": [
+    "w.soundcloud.com/player"
+   ],
+   "hosts": [
+    "w.soundcloud.com"
+   ],
+   "cookies": [],
+   "privacy": "https://soundcloud.com/pages/privacy"
+  },
+  {
+   "id": "twitter-embed",
+   "name": "X (Twitter) embeds",
+   "vendor": "X",
+   "category": "marketing",
+   "signal": null,
+   "src": [],
+   "inline": [],
+   "iframe": [
+    "platform.twitter.com/embed"
+   ],
+   "hosts": [
+    "platform.twitter.com"
+   ],
+   "cookies": [],
+   "privacy": "https://x.com/privacy"
+  },
+  {
+   "id": "calendly",
+   "name": "Calendly",
+   "vendor": "Calendly",
+   "category": "preferences",
+   "signal": null,
+   "src": [
+    "assets.calendly.com/assets/external/widget.js"
+   ],
+   "inline": [],
+   "iframe": [
+    "calendly.com/"
+   ],
+   "hosts": [
+    "assets.calendly.com"
+   ],
+   "cookies": [],
+   "privacy": "https://calendly.com/privacy"
+  },
+  {
+   "id": "yandex-metrica",
+   "name": "Yandex Metrica",
+   "vendor": "Yandex",
+   "category": "statistics",
+   "signal": null,
+   "src": [
+    "mc.yandex.ru/metrika/tag.js"
+   ],
+   "inline": [
+    "mc.yandex.ru/metrika"
+   ],
+   "hosts": [
+    "mc.yandex.ru"
+   ],
+   "cookies": [
+    "^_ym_"
+   ],
+   "privacy": "https://yandex.com/legal/confidential/",
+   "iframe": []
+  },
+  {
+   "id": "taboola",
+   "name": "Taboola",
+   "vendor": "Taboola",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "cdn.taboola.com/libtrc/"
+   ],
+   "inline": [
+    "cdn.taboola.com"
+   ],
+   "hosts": [
+    "cdn.taboola.com",
+    "trc.taboola.com"
+   ],
+   "cookies": [
+    "^t_gid$",
+    "^taboola_"
+   ],
+   "privacy": "https://www.taboola.com/policies/privacy-policy",
+   "iframe": []
+  },
+  {
+   "id": "outbrain",
+   "name": "Outbrain",
+   "vendor": "Outbrain",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "amplify.outbrain.com/cp/obtp.js",
+    "widgets.outbrain.com/outbrain.js"
+   ],
+   "inline": [
+    "amplify.outbrain.com"
+   ],
+   "hosts": [
+    "amplify.outbrain.com",
+    "tr.outbrain.com"
+   ],
+   "cookies": [
+    "^obuid$"
+   ],
+   "privacy": "https://www.outbrain.com/privacy/",
+   "iframe": []
+  },
+  {
+   "id": "criteo",
+   "name": "Criteo",
+   "vendor": "Criteo",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "static.criteo.net/js/ld/"
+   ],
+   "inline": [
+    "static.criteo.net"
+   ],
+   "hosts": [
+    "static.criteo.net",
+    "sslwidget.criteo.com"
+   ],
+   "cookies": [
+    "^cto_"
+   ],
+   "privacy": "https://www.criteo.com/privacy/",
+   "iframe": []
+  },
+  {
+   "id": "quora-pixel",
+   "name": "Quora Pixel",
+   "vendor": "Quora",
+   "category": "marketing",
+   "signal": null,
+   "src": [
+    "a.quora.com/qevents.js"
+   ],
+   "inline": [
+    "a.quora.com/qevents.js"
+   ],
+   "hosts": [
+    "a.quora.com",
+    "q.quora.com"
+   ],
+   "cookies": [],
+   "privacy": "https://www.quora.com/about/privacy",
+   "iframe": []
+  },
+  {
+   "id": "woocommerce-sourcebuster",
+   "name": "WooCommerce order attribution",
+   "vendor": "WooCommerce",
+   "category": "statistics",
+   "signal": null,
+   "src": [],
+   "inline": [],
+   "hosts": [],
+   "cookies": [
+    "^sbjs_"
+   ],
+   "privacy": "https://automattic.com/privacy/",
+   "iframe": []
+  },
+  {
+   "id": "wordpress-core",
+   "name": "WordPress",
+   "vendor": "WordPress",
+   "category": "necessary",
+   "signal": null,
+   "src": [],
+   "inline": [],
+   "hosts": [],
+   "cookies": [
+    "^wordpress_",
+    "^wp-settings",
+    "^wp_lang$",
+    "^comment_author"
+   ],
+   "privacy": "",
+   "iframe": []
+  },
+  {
+   "id": "woocommerce-core",
+   "name": "WooCommerce cart and session",
+   "vendor": "WooCommerce",
+   "category": "necessary",
+   "signal": null,
+   "src": [],
+   "inline": [],
+   "hosts": [],
+   "cookies": [
+    "^woocommerce_",
+    "^wp_woocommerce_session_",
+    "^wc_"
+   ],
+   "privacy": "",
+   "iframe": []
+  },
+  {
+   "id": "cookiepile",
+   "name": "CookiePile consent",
+   "vendor": "This site",
+   "category": "necessary",
+   "signal": null,
+   "src": [],
+   "inline": [],
+   "hosts": [],
+   "cookies": [
+    "^cookiepile_consent$",
+    "^wp_consent_"
+   ],
+   "privacy": "",
+   "iframe": []
+  }
+ ]
+}

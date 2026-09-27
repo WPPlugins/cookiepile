@@ -1,0 +1,31 @@
+/* CookiePile admin screen. */
+.cookiepile-admin .cookiepile-admin-title { display: flex; align-items: center; gap: 8px; }
+.cookiepile-status { margin: 6px 0 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.cookiepile-pill { display: inline-block; padding: 3px 10px; border-radius: 12px; background: #f0f0f1; font-size: 12px; }
+.cookiepile-pill.is-good { background: #e7f5ec; color: #1e6b3a; }
+.cookiepile-pill.is-bad { background: #fcebea; color: #9b1c1c; }
+.cookiepile-pill.is-warn { background: #fff4e0; color: #7a4b00; }
+.cookiepile-tab { background: #fff; border: 1px solid #c3c4c7; border-top: 0; padding: 12px 20px 20px; }
+.cookiepile-lead { font-size: 14px; max-width: 900px; }
+.cookiepile-inline { margin-inline-end: 12px; display: inline-block; }
+.cookiepile-inline-form { display: inline-block; margin-inline-end: 16px; margin-block-end: 8px; }
+.cookiepile-danger th label { color: #9b1c1c; }
+.cookiepile-services { max-width: 900px; }
+.cookiepile-findings { list-style: none; margin: 0 0 12px; padding: 0; max-width: 1000px; }
+.cookiepile-f { padding: 8px 10px; border-inline-start: 4px solid #c3c4c7; background: #f6f7f7; margin: 0 0 6px; }
+.cookiepile-f-critical { border-color: #d63638; background: #fcf0f1; }
+.cookiepile-f-warning { border-color: #dba617; background: #fcf9e8; }
+.cookiepile-f-ok { border-color: #00a32a; background: #edfaef; }
+.cookiepile-f-info { border-color: #2271b1; background: #f0f6fc; }
+.cookiepile-badge { font-weight: 600; margin-inline-end: 6px; }
+.cookiepile-summary { font-size: 15px; font-weight: 600; padding: 10px 12px; border-radius: 4px; max-width: 1000px; }
+.cookiepile-summary.is-good { background: #edfaef; }
+.cookiepile-summary.is-bad { background: #fcf0f1; }
+.cookiepile-frames { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); inset-inline-start: -9999px; }
+
+.cookiepile-compare { max-width: 760px; margin-top: 12px; }
+.cookiepile-compare th:nth-child(n+2), .cookiepile-compare td:nth-child(n+2) { width: 80px; text-align: center; }
+.cookiepile-compare td { vertical-align: middle; }
+.cookiepile-yes { color: #1e8e3e; font-weight: 700; font-size: 16px; }
+.cookiepile-no { color: #8c8f94; }
+.cookiepile-compare-actions { margin-top: 16px; }
