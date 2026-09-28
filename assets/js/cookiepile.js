@@ -108,13 +108,13 @@
 		return { r: c.r + (t.r - c.r) * amt, g: c.g + (t.g - c.g) * amt, b: c.b + (t.b - c.b) * amt, a: 1 };
 	}
 	/*
-	 * Walk the accent toward white on a dark banner, toward black on a light one, until it clears
-	 * 5.5:1. WCAG asks only 3:1 of a user interface component, but the accent also draws the cookie
-	 * mark and a 2px button border, and thin shapes need more than a filled block to read; 5.5 also
-	 * keeps the accent light enough that the button text flips to dark, which is what makes the
-	 * primary buttons stand off a dark banner instead of sinking into it. The hue survives, so a
-	 * blue site still gets a blue banner, just a legible one, and anything already bright enough
-	 * (a teal, an orange) is returned untouched.
+	 * Walk a copy of the accent toward white on a dark banner, toward black on a light one, until it
+	 * clears 5.5:1. This copy never fills a button: it draws the thin things that sit ON the banner
+	 * and vanish otherwise, the cookie mark, the focus ring and the floating button's glyph, and
+	 * thin shapes need more headroom than a filled block, which is why 5.5 and not the 3:1 WCAG
+	 * asks of a user interface component. The hue survives, so a blue site still gets a blue mark,
+	 * just a legible one, and anything already bright enough (a teal, an orange) comes back
+	 * untouched.
 	 */
 	function fitToBg(c, bg) {
 		var target = relLum(bg) < 0.18 ? { r: 255, g: 255, b: 255, a: 1 } : { r: 0, g: 0, b: 0, a: 1 };
@@ -136,44 +136,72 @@
 	}
 	function siteAccent() {
 		var i, c, nodes;
-		/* 1. the theme's own palette, as block themes and Elementor expose it */
-		var cs = w.getComputedStyle(d.documentElement);
-		var props = ['--wp--preset--color--primary', '--wp--preset--color--accent', '--wp--preset--color--theme-1',
-			'--e-global-color-primary', '--e-global-color-accent'];
+		/*
+		 * 1. the theme's own palette. Read from body, not from html: custom properties inherit, so
+		 * body sees everything html declares AND everything the theme puts on body itself, which is
+		 * where Elementor writes its kit (.elementor-kit-N is a body class) and where several block
+		 * themes write theirs. Reading html alone missed those sites entirely and left them on the
+		 * stylesheet's default green, which looked like "Automatic does nothing".
+		 */
+		var cs = w.getComputedStyle(d.body || d.documentElement);
+		var props = ['--wp--preset--color--primary', '--wp--preset--color--accent', '--wp--preset--color--accent-1',
+			'--wp--preset--color--theme-1', '--wp--preset--color--secondary',
+			'--e-global-color-primary', '--e-global-color-accent', '--e-global-color-secondary',
+			'--ast-global-color-0', '--global-palette1', '--theme-palette-color-1', '--paletteColor1'];
 		for (i = 0; i < props.length; i++) {
 			c = parseColor(cs.getPropertyValue(props[i]));
 			if (isAccent(c)) { return c; }
 		}
 		/* 2. a prominent button's fill */
-		nodes = d.querySelectorAll('.wp-block-button__link, .wp-element-button, a.button, .btn-primary, input[type="submit"], button[type="submit"]');
-		for (i = 0; i < nodes.length && i < 8; i++) {
+		nodes = d.querySelectorAll('.wp-block-button__link, .wp-element-button, .elementor-button, a.button, .button, .btn, .btn-primary, input[type="submit"], button[type="submit"]');
+		for (i = 0; i < nodes.length && i < 12; i++) {
 			c = parseColor(w.getComputedStyle(nodes[i]).backgroundColor);
 			if (isAccent(c)) { return c; }
 		}
-		/* 3. a content link's color */
-		nodes = d.querySelectorAll('main a[href], article a[href], .entry-content a[href]');
-		for (i = 0; i < nodes.length && i < 12; i++) {
+		/* 3. a link's color, from the content first and then from anywhere on the page */
+		nodes = d.querySelectorAll('main a[href], article a[href], .entry-content a[href], header a[href], nav a[href]');
+		for (i = 0; i < nodes.length && i < 16; i++) {
+			c = parseColor(w.getComputedStyle(nodes[i]).color);
+			if (isAccent(c)) { return c; }
+		}
+		nodes = d.querySelectorAll('a[href]');
+		for (i = 0; i < nodes.length && i < 24; i++) {
+			if (nodes[i].closest && nodes[i].closest('.cookiepile-root')) { continue; }
 			c = parseColor(w.getComputedStyle(nodes[i]).color);
 			if (isAccent(c)) { return c; }
 		}
 		return null;
 	}
+	/*
+	 * The color the admin set on the Banner tab, as class-cookiepile-banner.php printed it into
+	 * :root, read once and kept. Reading it again later would read back whatever applyAccent last
+	 * wrote, and each pass would drag the color further from the one that was chosen.
+	 */
+	var chosenAccent = null;
 	function applyAccent() {
 		var bg = bannerBg();
+		if (!chosenAccent) {
+			chosenAccent = parseColor(w.getComputedStyle(d.documentElement).getPropertyValue('--cookiepile-accent')) || parseColor('#2f6f4f');
+		}
 		/*
-		 * The color the admin set on the Banner tab, as class-cookiepile-banner.php printed it into
-		 * :root. On Automatic a color borrowed from the site takes priority over it, and either way
-		 * the result is fitted: a chosen color is honoured as a hue, not as a license to be
-		 * invisible. Falls back to the stylesheet's own green, which is mid-dark and needed the
-		 * same treatment as anything else.
+		 * The accent is used EXACTLY as chosen or borrowed. Nothing is "corrected": a filled button
+		 * in the admin's own color is the whole point, and an earlier version that lightened it for
+		 * contrast shipped buttons nobody had picked. Legibility is handled beside it instead:
+		 *   -fg    black or white, whichever reads on the fill
+		 *   -line  a fitted copy, for the thin things that sit ON the banner and would otherwise
+		 *          disappear: the cookie mark, the focus ring, the floating button's glyph
+		 *   -edge  the button's own border: the accent itself, so a filled button stays one flat
+		 *          color, unless the fill is so close to the banner that the button loses its shape,
+		 *          and only then the fitted copy, to give it a rim.
 		 */
-		var chosen = parseColor(w.getComputedStyle(d.documentElement).getPropertyValue('--cookiepile-accent')) || parseColor('#2f6f4f');
-		var c = fitToBg((UI.accentM || 'auto') === 'auto' ? (siteAccent() || chosen) : chosen, bg);
+		var c = (UI.accentM || 'auto') === 'auto' ? (siteAccent() || chosenAccent) : chosenAccent;
+		var fitted = fitToBg(c, bg);
 		var dark = { r: 16, g: 21, b: 31, a: 1 }, white = { r: 255, g: 255, b: 255, a: 1 };
 		var st = d.documentElement.style;
 		st.setProperty('--cookiepile-accent', toHex(c));
-		/* Whichever reads better ON the accent, since the accent may now be light or dark. */
 		st.setProperty('--cookiepile-accent-fg', contrast(c, dark) >= contrast(c, white) ? '#10151f' : '#ffffff');
+		st.setProperty('--cookiepile-accent-line', toHex(fitted));
+		st.setProperty('--cookiepile-accent-edge', toHex(contrast(c, bg) >= 1.6 ? c : fitted));
 	}
 	function logo(cls) {
 		/*

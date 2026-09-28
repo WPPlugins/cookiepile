@@ -11,14 +11,13 @@
 /* Light and dark themes (Colors: Automatic, Light or Dark). Custom keeps the colors from the settings. */
 .cookiepile-theme-light { --cookiepile-bg: #ffffff; --cookiepile-fg: #1f2933; --cookiepile-line: rgba(31, 41, 51, .14); --cookiepile-muted: #52606d; }
 .cookiepile-theme-dark { --cookiepile-bg: #161b24; --cookiepile-fg: #e7ebf2; --cookiepile-line: rgba(255, 255, 255, .12); --cookiepile-muted: #a3adbd; --cookiepile-shadow: 0 16px 50px rgba(0, 0, 0, .55); }
-.cookiepile-theme-dark .cookiepile-btn-secondary { border-color: rgba(255, 255, 255, .28); }
-.cookiepile-theme-dark .cookiepile-switch { background: #465062; }
+.cookiepile-theme-dark .cookiepile-switch { background: #5d6a80; }
 
 /* Logo */
 .cookiepile-root .cookiepile-brand { display: flex; align-items: center; gap: 12px; margin-block-end: 6px; }
 .cookiepile-root .cookiepile-logo { width: 40px; height: 40px; flex: none; object-fit: contain; border-radius: 8px; margin: 0; }
 /* The cookie icon, drawn inline instead of loaded. Takes the accent color like the floating button. */
-.cookiepile-root .cookiepile-logo-mark { display: flex; align-items: center; justify-content: center; border-radius: 0; color: var(--cookiepile-accent, #2f6f4f); }
+.cookiepile-root .cookiepile-logo-mark { display: flex; align-items: center; justify-content: center; border-radius: 0; color: var(--cookiepile-accent-line, var(--cookiepile-accent, #2f6f4f)); }
 .cookiepile-root .cookiepile-logo-mark svg { width: 100%; height: 100%; display: block; }
 .cookiepile-root .cookiepile-brand .cookiepile-title { margin: 0; }
 html.cookiepile-lock { overflow: hidden; }
@@ -73,19 +72,58 @@ html.cookiepile-lock { overflow: hidden; }
 .cookiepile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 14px; }
 .cookiepile-root .cookiepile-btn:hover { filter: brightness(1.08); }
 .cookiepile-actions-prefs { align-items: center; margin-block-start: 18px; }
-.cookiepile-root .cookiepile-actions-prefs .cookiepile-btn-save { margin-inline-end: auto; }
+/* Save sits alone on the start side and pushes Reject and Accept to the end. Doubled class because
+ * the hardened button rules pin margin: 0, and that outranks a single class. */
+.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save { margin-inline-end: auto; }
 .cookiepile-layout-bar .cookiepile-actions { margin-block-start: 0; }
-.cookiepile-root .cookiepile-btn, .cookiepile-placeholder .cookiepile-btn {
-	appearance: none; cursor: pointer; margin: 0; text-transform: none; letter-spacing: normal; box-shadow: none; transition: filter .15s, background-color .15s;
-	padding: .6em 1.2em; min-height: 40px;
+/*
+ * Hardened the way the switches and the floating button are, and for the same reason: a theme or a
+ * page builder styles every button on the page, its stylesheet loads after ours, and a single
+ * .wp-element-button or .elementor-button rule is enough to repaint ours. On a dark banner that was
+ * not cosmetic: the theme's white button fill arrived while our own light text stayed, so the label
+ * disappeared, and the hover fill did it on rollover even where the resting state survived. Every
+ * state is pinned, because :hover and :focus are where theme rules usually live.
+ */
+.cookiepile-root button.cookiepile-btn.cookiepile-btn, .cookiepile-placeholder button.cookiepile-btn.cookiepile-btn,
+.cookiepile-root button.cookiepile-btn.cookiepile-btn:hover, .cookiepile-placeholder button.cookiepile-btn.cookiepile-btn:hover,
+.cookiepile-root button.cookiepile-btn.cookiepile-btn:focus, .cookiepile-placeholder button.cookiepile-btn.cookiepile-btn:focus,
+.cookiepile-root button.cookiepile-btn.cookiepile-btn:active, .cookiepile-placeholder button.cookiepile-btn.cookiepile-btn:active {
+	appearance: none; -webkit-appearance: none; box-sizing: border-box; cursor: pointer;
+	margin: 0; padding: .6em 1.2em; min-height: 40px; width: auto; min-width: 0;
+	text-transform: none; letter-spacing: normal; text-decoration: none; text-shadow: none;
+	box-shadow: none; background-image: none; transform: none; opacity: 1;
+	transition: filter .15s, background-color .15s;
 	border-radius: var(--cookiepile-radius, 8px);
 	font: inherit; font-weight: 600; line-height: 1.2;
-	border: 2px solid var(--cookiepile-accent, #2f6f4f);
+	/* The accent itself, so a filled button is one flat color; JS swaps in a fitted copy only when
+	 * the fill sits so close to the banner that the button would lose its shape. */
+	border: 2px solid var(--cookiepile-accent-edge, var(--cookiepile-accent, #2f6f4f));
 }
-.cookiepile-root .cookiepile-btn-primary, .cookiepile-placeholder .cookiepile-btn-primary { background: var(--cookiepile-accent, #2f6f4f); color: var(--cookiepile-accent-fg, #fff); }
-.cookiepile-root .cookiepile-btn-secondary { background: transparent; color: var(--cookiepile-fg, #1f2933); }
+.cookiepile-root button.cookiepile-btn-primary.cookiepile-btn-primary, .cookiepile-placeholder button.cookiepile-btn-primary.cookiepile-btn-primary,
+.cookiepile-root button.cookiepile-btn-primary.cookiepile-btn-primary:hover, .cookiepile-placeholder button.cookiepile-btn-primary.cookiepile-btn-primary:hover,
+.cookiepile-root button.cookiepile-btn-primary.cookiepile-btn-primary:focus, .cookiepile-placeholder button.cookiepile-btn-primary.cookiepile-btn-primary:focus,
+.cookiepile-root button.cookiepile-btn-primary.cookiepile-btn-primary:active, .cookiepile-placeholder button.cookiepile-btn-primary.cookiepile-btn-primary:active {
+	background: var(--cookiepile-accent, #2f6f4f); color: var(--cookiepile-accent-fg, #fff);
+}
+.cookiepile-root button.cookiepile-btn-secondary.cookiepile-btn-secondary,
+.cookiepile-root button.cookiepile-btn-secondary.cookiepile-btn-secondary:hover,
+.cookiepile-root button.cookiepile-btn-secondary.cookiepile-btn-secondary:focus,
+.cookiepile-root button.cookiepile-btn-secondary.cookiepile-btn-secondary:active {
+	background: transparent; color: var(--cookiepile-fg, #1f2933);
+}
+/* The quiet button should read as the quiet one. On a dark banner an accent border made it a
+ * sibling of the filled buttons instead of a step below them. */
+.cookiepile-root.cookiepile-theme-dark button.cookiepile-btn-secondary.cookiepile-btn-secondary,
+.cookiepile-root.cookiepile-theme-dark button.cookiepile-btn-secondary.cookiepile-btn-secondary:hover,
+.cookiepile-root.cookiepile-theme-dark button.cookiepile-btn-secondary.cookiepile-btn-secondary:focus,
+.cookiepile-root.cookiepile-theme-dark button.cookiepile-btn-secondary.cookiepile-btn-secondary:active {
+	border-color: rgba(255, 255, 255, .34);
+}
+/* Rollover, ours rather than the theme's: a fill the label still reads against, on both themes. */
+.cookiepile-root button.cookiepile-btn-secondary.cookiepile-btn-secondary:hover { background: rgba(127, 127, 127, .14); }
+.cookiepile-root.cookiepile-theme-dark button.cookiepile-btn-secondary.cookiepile-btn-secondary:hover { background: rgba(255, 255, 255, .12); }
 .cookiepile-btn:focus-visible, .cookiepile-close:focus-visible, .cookiepile-switch:focus-visible {
-	outline: 3px solid var(--cookiepile-accent, #2f6f4f); outline-offset: 2px;
+	outline: 3px solid var(--cookiepile-accent-line, var(--cookiepile-accent, #2f6f4f)); outline-offset: 2px;
 }
 
 .cookiepile-prefs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 8px; }
@@ -112,7 +150,9 @@ html.cookiepile-lock { overflow: hidden; }
 .cookiepile-switch {
 	appearance: none; -webkit-appearance: none;
 	width: 44px; height: 24px; border-radius: 24px; margin: 0;
-	background: #9aa5b1; position: relative; cursor: pointer; flex: none;
+	/* The off track is a control, not a groove: at the old #9aa5b1 it scored 2.5:1 on white and the
+	 * dark one 2.3:1 on the dark panel, both under the 3:1 WCAG asks of a user interface component. */
+	background: #7b8794; position: relative; cursor: pointer; flex: none;
 	transition: background .15s;
 }
 .cookiepile-switch::after {
@@ -121,7 +161,7 @@ html.cookiepile-lock { overflow: hidden; }
 	/* The knob is white and an "on" track is light, so it needs an edge of its own to stay a knob. */
 	box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
 }
-.cookiepile-switch:checked { background: var(--cookiepile-accent, #2f6f4f); }
+.cookiepile-switch:checked { background: var(--cookiepile-accent-edge, var(--cookiepile-accent, #2f6f4f)); }
 .cookiepile-switch:checked::after { inset-inline-start: 23px; }
 .cookiepile-switch:disabled { opacity: .6; cursor: not-allowed; }
 /* Hardened against theme and page-builder form and button styles (for example a kit rule on every input or button). */
@@ -130,12 +170,19 @@ html.cookiepile-lock { overflow: hidden; }
 .cookiepile-root input.cookiepile-switch.cookiepile-switch.cookiepile-switch:focus {
 	appearance: none; -webkit-appearance: none; box-sizing: border-box;
 	width: 44px; height: 24px; min-height: 0; min-width: 0; max-width: none; padding: 0; margin: 0;
-	border: 0; border-radius: 24px; box-shadow: none; background: #9aa5b1; background-image: none;
+	border: 0; border-radius: 24px; background: #7b8794; background-image: none;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18);
 }
-.cookiepile-root.cookiepile-theme-dark input.cookiepile-switch.cookiepile-switch.cookiepile-switch { background: #465062; }
+.cookiepile-root.cookiepile-theme-dark input.cookiepile-switch.cookiepile-switch.cookiepile-switch {
+	background: #5d6a80; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+}
 /* "Always on" is checked AND disabled. At .6 opacity on a dark banner it read as a switch that is off. */
 .cookiepile-root.cookiepile-theme-dark input.cookiepile-switch.cookiepile-switch.cookiepile-switch:disabled { opacity: .85; }
-.cookiepile-root input.cookiepile-switch.cookiepile-switch.cookiepile-switch:checked { background: var(--cookiepile-accent, #2f6f4f); }
+/* On uses the accent exactly, like the filled buttons; the fitted copy stands in only when the
+ * accent is so close to the banner that an on switch would read as an off one. */
+.cookiepile-root input.cookiepile-switch.cookiepile-switch.cookiepile-switch:checked {
+	background: var(--cookiepile-accent-edge, var(--cookiepile-accent, #2f6f4f));
+}
 .cookiepile-root button.cookiepile-close.cookiepile-close,
 .cookiepile-root button.cookiepile-close.cookiepile-close:hover,
 .cookiepile-root button.cookiepile-close.cookiepile-close:focus {
@@ -149,18 +196,18 @@ html.cookiepile-lock { overflow: hidden; }
 	position: fixed; z-index: 2147482999; inset-block-end: 16px;
 	width: 40px; height: 40px; border-radius: 50%; margin: 0;
 	display: flex; align-items: center; justify-content: center;
-	background: var(--cookiepile-bg, #fff); color: var(--cookiepile-accent, #2f6f4f);
+	background: var(--cookiepile-bg, #fff); color: var(--cookiepile-accent-line, var(--cookiepile-accent, #2f6f4f));
 	border: 1px solid var(--cookiepile-line, rgba(127, 127, 127, .35)); box-shadow: 0 3px 10px rgba(15, 23, 42, .16);
 	cursor: pointer; padding: 0; opacity: .55; transition: opacity .2s, transform .2s;
 }
 .cookiepile-reopen:hover, .cookiepile-reopen:focus-visible { opacity: 1; transform: scale(1.06); }
-.cookiepile-reopen:focus-visible { outline: 3px solid var(--cookiepile-accent, #2f6f4f); outline-offset: 2px; }
+.cookiepile-reopen:focus-visible { outline: 3px solid var(--cookiepile-accent-line, var(--cookiepile-accent, #2f6f4f)); outline-offset: 2px; }
 /* Hardened against theme and page-builder button styles. */
 button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen,
 button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen:hover,
 button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen:focus {
 	width: 40px; height: 40px; min-height: 0; min-width: 0; border-radius: 50%; margin: 0;
-	background: var(--cookiepile-bg, #fff); background-image: none; color: var(--cookiepile-accent, #2f6f4f);
+	background: var(--cookiepile-bg, #fff); background-image: none; color: var(--cookiepile-accent-line, var(--cookiepile-accent, #2f6f4f));
 	border: 1px solid var(--cookiepile-line, rgba(127, 127, 127, .35)); box-shadow: 0 3px 10px rgba(15, 23, 42, .16);
 	padding: 0; font-size: 0; line-height: 1; text-transform: none; letter-spacing: normal;
 }
@@ -178,7 +225,7 @@ html.cookiepile-site-dark .cookiepile-placeholder { background: #1b212c; color: 
 @media (max-width: 600px) {
 	.cookiepile-banner.cookiepile-layout-bar { padding: 16px; }
 	.cookiepile-actions .cookiepile-btn { flex: 1 1 100%; }
-	.cookiepile-root .cookiepile-actions-prefs .cookiepile-btn-save { margin-inline-end: 0; }
+	.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save { margin-inline-end: 0; }
 	.cookiepile-banner.cookiepile-layout-box { inset-inline: 10px; inset-block-end: 10px; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
