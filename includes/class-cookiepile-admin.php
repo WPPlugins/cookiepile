@@ -361,7 +361,25 @@ class CookiePile_Admin {
 		$value = CookiePile_Settings::get( $field['path'] );
 		$name  = 'cookiepile[' . str_replace( '.', '][', $field['path'] ) . ']';
 		$id    = 'cookiepile-' . str_replace( '.', '-', $field['path'] );
-		echo '<tr class="' . ( ! empty( $field['danger'] ) ? 'cookiepile-danger' : '' ) . '"><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $field['label'] ) . '</label></th><td>';
+		echo '<tr class="' . ( ! empty( $field['danger'] ) ? 'cookiepile-danger' : '' ) . '"';
+		/*
+		 * A field that only applies while another one holds a certain value. The row carries the
+		 * controlling field's id and value, and cookiepile-admin.js dims and disables it live.
+		 * Nothing here depends on JavaScript for correctness: the value still posts either way,
+		 * see the hidden twin in the 'color' case below.
+		 *
+		 * Printed here rather than built into a variable first. Plugin Check cannot see that a
+		 * pre-escaped string was escaped, and flags it as unescaped output; passing each value
+		 * through esc_attr() inside the printf is the same result with nothing to argue about.
+		 */
+		if ( ! empty( $field['dim_when'] ) ) {
+			printf(
+				' data-cookiepile-dim-field="%1$s" data-cookiepile-dim-value="%2$s"',
+				esc_attr( 'cookiepile-' . str_replace( '.', '-', $field['dim_when']['path'] ) ),
+				esc_attr( $field['dim_when']['value'] )
+			);
+		}
+		echo '><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $field['label'] ) . '</label></th><td>';
 		switch ( $field['type'] ) {
 			case 'checkbox':
 				printf( '<input type="hidden" name="%1$s" value="0"><label><input type="checkbox" id="%2$s" name="%1$s" value="1" %3$s> %4$s</label>', esc_attr( $name ), esc_attr( $id ), checked( 1, (int) $value, false ), esc_html__( 'On', 'cookiepile' ) );
@@ -383,7 +401,19 @@ class CookiePile_Admin {
 				echo '</select>';
 				break;
 			case 'color':
+				/*
+				 * The hidden twin comes FIRST and carries the same name, so when the visible input
+				 * is disabled (and therefore not submitted) PHP still receives the saved color from
+				 * the hidden one, and when it is enabled the later value wins. Same trick the
+				 * checkbox above uses. Without it, dimming the field would wipe the color on save.
+				 */
+				if ( ! empty( $field['dim_when'] ) ) {
+					printf( '<input type="hidden" name="%1$s" value="%2$s">', esc_attr( $name ), esc_attr( (string) $value ) );
+				}
 				printf( '<input type="text" id="%1$s" name="%2$s" value="%3$s" class="cookiepile-color" data-default-color="%3$s">', esc_attr( $id ), esc_attr( $name ), esc_attr( (string) $value ) );
+				if ( ! empty( $field['dim_when']['note'] ) ) {
+					printf( '<p class="description cookiepile-dim-note">%s</p>', esc_html( $field['dim_when']['note'] ) );
+				}
 				break;
 			case 'page':
 				wp_dropdown_pages(

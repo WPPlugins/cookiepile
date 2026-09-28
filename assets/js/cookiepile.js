@@ -91,6 +91,49 @@
 	}
 	function hex2(n) { var s = Math.max(0, Math.min(255, Math.round(n))).toString(16); return s.length < 2 ? '0' + s : s; }
 	function toHex(c) { return '#' + hex2(c.r) + hex2(c.g) + hex2(c.b); }
+	/*
+	 * Contrast, the WCAG way: gamma-corrected relative luminance, not the raw average used above
+	 * for the cheap light-or-dark test. Borrowing a color from the site is only safe if the result
+	 * can still be seen: a dark navy is a perfectly good accent on a white page and invisible on a
+	 * dark banner, and it is used for the logo, the primary button fill, the Preferences border and
+	 * the switches all at once, so one unreadable value takes the whole banner with it.
+	 */
+	function srgb(v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+	function relLum(c) { return 0.2126 * srgb(c.r) + 0.7152 * srgb(c.g) + 0.0722 * srgb(c.b); }
+	function contrast(a, b) {
+		var l1 = relLum(a), l2 = relLum(b);
+		return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+	}
+	function mix(c, t, amt) {
+		return { r: c.r + (t.r - c.r) * amt, g: c.g + (t.g - c.g) * amt, b: c.b + (t.b - c.b) * amt, a: 1 };
+	}
+	/*
+	 * Walk the accent toward white on a dark banner, toward black on a light one, until it clears
+	 * 5.5:1. WCAG asks only 3:1 of a user interface component, but the accent also draws the cookie
+	 * mark and a 2px button border, and thin shapes need more than a filled block to read; 5.5 also
+	 * keeps the accent light enough that the button text flips to dark, which is what makes the
+	 * primary buttons stand off a dark banner instead of sinking into it. The hue survives, so a
+	 * blue site still gets a blue banner, just a legible one, and anything already bright enough
+	 * (a teal, an orange) is returned untouched.
+	 */
+	function fitToBg(c, bg) {
+		var target = relLum(bg) < 0.18 ? { r: 255, g: 255, b: 255, a: 1 } : { r: 0, g: 0, b: 0, a: 1 };
+		var out = c, i;
+		for (i = 0; i < 24 && contrast(out, bg) < 5.5; i++) { out = mix(out, target, 0.08); }
+		return { r: Math.round(out.r), g: Math.round(out.g), b: Math.round(out.b), a: 1 };
+	}
+	/*
+	 * The background the banner will actually paint. Careful here: :root carries --cookiepile-bg
+	 * from the Banner tab (white unless changed), while the light and dark themes override it on
+	 * .cookiepile-root itself. Reading :root would report white on a dark banner and send the
+	 * accent the wrong way, so the theme wins and :root is consulted only in Custom mode.
+	 */
+	function bannerBg() {
+		var t = theme();
+		if (t === 'cookiepile-theme-dark') { return parseColor('#161b24'); }
+		if (t === 'cookiepile-theme-light') { return parseColor('#ffffff'); }
+		return parseColor(w.getComputedStyle(d.documentElement).getPropertyValue('--cookiepile-bg')) || parseColor('#ffffff');
+	}
 	function siteAccent() {
 		var i, c, nodes;
 		/* 1. the theme's own palette, as block themes and Elementor expose it */
@@ -116,12 +159,21 @@
 		return null;
 	}
 	function applyAccent() {
-		if ((UI.accentM || 'auto') !== 'auto') { return; }
-		var c = siteAccent();
-		if (!c) { return; }
+		var bg = bannerBg();
+		/*
+		 * The color the admin set on the Banner tab, as class-cookiepile-banner.php printed it into
+		 * :root. On Automatic a color borrowed from the site takes priority over it, and either way
+		 * the result is fitted: a chosen color is honoured as a hue, not as a license to be
+		 * invisible. Falls back to the stylesheet's own green, which is mid-dark and needed the
+		 * same treatment as anything else.
+		 */
+		var chosen = parseColor(w.getComputedStyle(d.documentElement).getPropertyValue('--cookiepile-accent')) || parseColor('#2f6f4f');
+		var c = fitToBg((UI.accentM || 'auto') === 'auto' ? (siteAccent() || chosen) : chosen, bg);
+		var dark = { r: 16, g: 21, b: 31, a: 1 }, white = { r: 255, g: 255, b: 255, a: 1 };
 		var st = d.documentElement.style;
 		st.setProperty('--cookiepile-accent', toHex(c));
-		st.setProperty('--cookiepile-accent-fg', lum(c) > 0.55 ? '#10151f' : '#ffffff');
+		/* Whichever reads better ON the accent, since the accent may now be light or dark. */
+		st.setProperty('--cookiepile-accent-fg', contrast(c, dark) >= contrast(c, white) ? '#10151f' : '#ffffff');
 	}
 	function logo(cls) {
 		/*

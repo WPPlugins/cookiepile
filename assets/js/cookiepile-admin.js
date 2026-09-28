@@ -7,6 +7,34 @@
 
 	$(function () {
 		if ($.fn.wpColorPicker) { $('.cookiepile-color').wpColorPicker(); }
+
+		/*
+		 * Rows that only apply while another field holds a given value. The color picker under
+		 * "Button color source: Automatic" was the case that prompted this: it looked live, and the
+		 * color it showed was quietly overridden by the one borrowed from the theme.
+		 * The row's inputs are disabled, not removed, and a hidden twin carries the value through
+		 * the save, so dimming never costs the setting.
+		 */
+		var $rows = $('tr[data-cookiepile-dim-field]');
+		function sync() {
+			$rows.each(function () {
+				var $row = $(this);
+				var $ctrl = $('#' + $row.data('cookiepile-dim-field'));
+				if (!$ctrl.length) { return; }
+				var dim = String($ctrl.val()) === String($row.data('cookiepile-dim-value'));
+				$row.toggleClass('cookiepile-row-dim', dim);
+				/* Leave the hidden twin alone: it is what keeps the value on save. */
+				$row.find('input:not([type=hidden]), select, textarea').prop('disabled', dim);
+				/* wpColorPicker builds its own button and swatch outside the original input. */
+				$row.find('.wp-picker-container button, .wp-picker-container input').prop('disabled', dim);
+			});
+		}
+		if ($rows.length) {
+			sync();
+			$rows.each(function () {
+				$(document).on('change', '#' + $(this).data('cookiepile-dim-field'), sync);
+			});
+		}
 	});
 
 	/* ---------- shared helpers ---------- */

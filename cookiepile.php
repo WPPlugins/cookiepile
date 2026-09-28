@@ -3,7 +3,7 @@
  * Plugin Name:       CookiePile - Cookie Consent & Consent Mode v2
  * Plugin URI:        https://cookiepile.com
  * Description:       Cookie consent banner with Google Consent Mode v2, GTM, WP Consent API and Microsoft UET/Clarity signals, automatic script blocking, and a Tracking Diagnostics screen that checks your tags really respect the visitor's choice.
- * Version:           0.1.9
+ * Version:           0.1.10
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            CookiePile
@@ -26,7 +26,7 @@ if ( function_exists( 'cookiepile_fs' ) ) {
 	return;
 }
 
-define( 'COOKIEPILE_VERSION', '0.1.9' ); // synced from the Version: header by build-cookiepile.sh
+define( 'COOKIEPILE_VERSION', '0.1.10' ); // synced from the Version: header by build-cookiepile.sh
 define( 'COOKIEPILE_FILE', __FILE__ );
 define( 'COOKIEPILE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'COOKIEPILE_URL', plugin_dir_url( __FILE__ ) );

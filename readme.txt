@@ -4,7 +4,7 @@ Tags: cookie consent, consent mode, gdpr, cookie banner, google tag manager
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.9
+Stable tag: 0.1.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,13 @@ The plugin's code contains the addresses of about 45 tracking services (for exam
 
 == Changelog ==
 
+= 0.1.10 =
+* Dark banners: the accent color, whether borrowed from your site or chosen on the Banner tab, is now checked against the banner background and lightened when it would be too dark to see. On dark sites this was leaving the cookie icon, the button outline and the switches close to invisible, and the Accept and Reject buttons sinking into the banner.
+* The switches read correctly on a dark banner, and "Always on" no longer looks switched off.
+* Banner tab: the Button color field is dimmed while Button color source is set to Automatic, with a line saying the color is coming from your theme. It used to look editable while having no effect.
+* The translation files for Arabic, Russian, Polish, Czech and Romanian declared more plural forms than they carried, which stricter gettext tools reject.
+* Arabic now covers the admin screens as well as the banner.
+
 = 0.1.9 =
 * Right to left fix: on an RTL site whose theme does not set the page direction, the small floating button stayed on the left while the banner correctly mirrored. It now follows the banner.
 * Thirteen more visitor languages in the paid versions: Arabic, Russian, Polish, European Portuguese, Swedish, Danish, Finnish, Norwegian, Czech, Greek, Romanian, Hungarian and Turkish. Twenty languages in all. Arabic and Hebrew lay out right to left.
@@ -163,6 +170,9 @@ The plugin's code contains the addresses of about 45 tracking services (for exam
 * First release: banner and preferences, Google Consent Mode v2, GTM dataLayer event, WP Consent API, Microsoft UET and Clarity consent, script and embed blocking, Tracking Diagnostics, cookie scanner and cookie list shortcode, consent log, settings export and import, Hebrew translation.
 
 == Upgrade Notice ==
+
+= 0.1.10 =
+Fixes a dark mode problem: on a dark site the cookie icon, the button outline and the switches could be almost invisible. Colors are now checked for contrast against the banner.
 
 = 0.1.9 =
 Right to left sites: the floating button now mirrors with the banner. Thirteen more languages in the paid versions, twenty in all.

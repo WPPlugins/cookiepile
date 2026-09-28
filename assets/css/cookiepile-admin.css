@@ -29,3 +29,12 @@
 .cookiepile-yes { color: #1e8e3e; font-weight: 700; font-size: 16px; }
 .cookiepile-no { color: #8c8f94; }
 .cookiepile-compare-actions { margin-top: 16px; }
+
+/* A setting that does not apply while another one holds a given value (see cookiepile-admin.js).
+   Dimmed rather than hidden, so it is clear the field exists and why it is not doing anything. */
+.cookiepile-row-dim th,
+.cookiepile-row-dim td > .wp-picker-container,
+.cookiepile-row-dim td > input,
+.cookiepile-row-dim td > select { opacity: .5; }
+.cookiepile-dim-note { display: none; }
+.cookiepile-row-dim .cookiepile-dim-note { display: block; font-style: italic; }

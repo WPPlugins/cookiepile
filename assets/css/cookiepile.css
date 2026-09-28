@@ -118,6 +118,8 @@ html.cookiepile-lock { overflow: hidden; }
 .cookiepile-switch::after {
 	content: ""; position: absolute; inset-block-start: 3px; inset-inline-start: 3px;
 	width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: inset-inline-start .15s;
+	/* The knob is white and an "on" track is light, so it needs an edge of its own to stay a knob. */
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
 }
 .cookiepile-switch:checked { background: var(--cookiepile-accent, #2f6f4f); }
 .cookiepile-switch:checked::after { inset-inline-start: 23px; }
@@ -131,6 +133,8 @@ html.cookiepile-lock { overflow: hidden; }
 	border: 0; border-radius: 24px; box-shadow: none; background: #9aa5b1; background-image: none;
 }
 .cookiepile-root.cookiepile-theme-dark input.cookiepile-switch.cookiepile-switch.cookiepile-switch { background: #465062; }
+/* "Always on" is checked AND disabled. At .6 opacity on a dark banner it read as a switch that is off. */
+.cookiepile-root.cookiepile-theme-dark input.cookiepile-switch.cookiepile-switch.cookiepile-switch:disabled { opacity: .85; }
 .cookiepile-root input.cookiepile-switch.cookiepile-switch.cookiepile-switch:checked { background: var(--cookiepile-accent, #2f6f4f); }
 .cookiepile-root button.cookiepile-close.cookiepile-close,
 .cookiepile-root button.cookiepile-close.cookiepile-close:hover,
