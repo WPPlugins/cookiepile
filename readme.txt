@@ -4,7 +4,7 @@ Tags: cookie consent, consent mode, gdpr, cookie banner, google tag manager
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.11
+Stable tag: 0.1.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,12 @@ The plugin's code contains the addresses of about 45 tracking services (for exam
 
 == Changelog ==
 
+= 0.1.12 =
+* Button color source "Automatic" no longer borrows a color from things that are not your site's design. It was reading the WordPress admin bar, so a logged-in administrator could see WordPress blue, and a single colored link anywhere on a page, so a site whose only colored link was in an accessibility widget changed color from page to page. A color now has to be your theme's palette, a button fill, or a color your links actually use more than once.
+* The floating button's Left and Right settings are now literal. On right-to-left sites "Left" put the button in the right-hand corner.
+* Hovering "Save choices" in the preferences dialog no longer slides the Reject and Accept buttons sideways.
+* Picking a color no longer throws you back to the top of the settings page. The marker inside the color picker's square is a link, and clicking it without dragging followed that link, which cost you your place on a long screen.
+
 = 0.1.11 =
 * Button color source "Automatic" now finds your theme's color on far more sites. It was only looking at one place in the page, which missed Elementor and several block themes entirely, so those sites quietly fell back to the default green.
 * The button color you choose is used exactly as you chose it. 0.1.10 lightened it for contrast on dark banners and showed the lightened version, so the buttons were never quite the color in the picker.
@@ -177,6 +183,9 @@ The plugin's code contains the addresses of about 45 tracking services (for exam
 * First release: banner and preferences, Google Consent Mode v2, GTM dataLayer event, WP Consent API, Microsoft UET and Clarity consent, script and embed blocking, Tracking Diagnostics, cookie scanner and cookie list shortcode, consent log, settings export and import, Hebrew translation.
 
 == Upgrade Notice ==
+
+= 0.1.12 =
+Automatic button color stops borrowing from the admin bar and from stray links, so it stays the same on every page. The floating button's Left and Right now mean left and right on right-to-left sites too, and picking a color no longer scrolls you back to the top.
 
 = 0.1.11 =
 Fixes the automatic button color on Elementor and block themes, shows the color you picked exactly, and repairs the buttons and switches on dark banners.

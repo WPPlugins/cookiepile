@@ -9,6 +9,22 @@
 		if ($.fn.wpColorPicker) { $('.cookiepile-color').wpColorPicker(); }
 
 		/*
+		 * The marker inside the color picker's big square is an <a href="#">, which WordPress draws
+		 * that way for keyboard focus. Drag it and jQuery UI swallows the event, but CLICK it without
+		 * moving and nothing cancels the link, so the browser follows "#" and throws the admin back to
+		 * the top of the page. On a long settings screen that means picking a color costs you your
+		 * place. The click still has to reach Iris, so this only cancels the navigation.
+		 *
+		 * Capture phase, and native rather than delegated through jQuery: jQuery UI's draggable stops
+		 * the click propagating, so a listener on the document never runs while bubbling. Capture runs
+		 * first, before anything can stop it, and preventDefault there still cancels the navigation.
+		 */
+		d.addEventListener('click', function (e) {
+			var a = e.target && e.target.closest ? e.target.closest('a[href="#"]') : null;
+			if (a && a.closest('.wp-picker-container')) { e.preventDefault(); }
+		}, true);
+
+		/*
 		 * Rows that only apply while another field holds a given value. The color picker under
 		 * "Button color source: Automatic" was the case that prompted this: it looked live, and the
 		 * color it showed was quietly overridden by the one borrowed from the theme.

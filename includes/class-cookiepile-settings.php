@@ -126,7 +126,7 @@ class CookiePile_Settings {
 			array( 'tab' => 'banner', 'path' => 'banner.policy_label', 'type' => 'text', 'label' => __( 'Policy link text', 'cookiepile' ) ),
 			array( 'tab' => 'banner', 'path' => 'banner.reject_equal', 'type' => 'checkbox', 'label' => __( 'Give "Reject all" the same prominence as "Accept all"', 'cookiepile' ), 'help' => __( 'Recommended. EU regulators and the Israeli Privacy Protection Authority treat a hidden or weaker reject option as a dark pattern.', 'cookiepile' ) ),
 			array( 'tab' => 'banner', 'path' => 'banner.reopen_icon', 'type' => 'checkbox', 'label' => __( 'Show a small floating button so visitors can change their choice', 'cookiepile' ), 'help' => __( 'Withdrawing consent must be as easy as giving it. If you turn this off, add the [cookiepile_preferences] shortcode to your footer.', 'cookiepile' ) ),
-			array( 'tab' => 'banner', 'path' => 'banner.reopen_side', 'type' => 'select', 'label' => __( 'Floating button side', 'cookiepile' ), 'options' => array( 'left' => __( 'Left (right in RTL)', 'cookiepile' ), 'right' => __( 'Right (left in RTL)', 'cookiepile' ) ) ),
+			array( 'tab' => 'banner', 'path' => 'banner.reopen_side', 'type' => 'select', 'label' => __( 'Floating button side', 'cookiepile' ), 'options' => array( 'left' => __( 'Left', 'cookiepile' ), 'right' => __( 'Right', 'cookiepile' ) ) ),
 			/*
 			 * The cookie icon is the default. The options below are always present, so a site can
 			 * always take the icon off its own front end in one click. A custom image address is

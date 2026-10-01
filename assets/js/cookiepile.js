@@ -134,8 +134,33 @@
 		if (t === 'cookiepile-theme-light') { return parseColor('#ffffff'); }
 		return parseColor(w.getComputedStyle(d.documentElement).getPropertyValue('--cookiepile-bg')) || parseColor('#ffffff');
 	}
+	/*
+	 * Page furniture is not the site's color. The WordPress admin bar is the clearest case: its links
+	 * are #2271b1 on every WordPress site ever made, it is only there for logged-in users, and it sits
+	 * near the top of the DOM, so "the first colored link" found the admin's own chrome and handed
+	 * back WordPress blue to the one person most likely to be looking. Our own banner is skipped for
+	 * the same reason, and anything with no box has no color worth reading.
+	 */
+	function furniture(n) {
+		if (n.closest && (n.closest('#wpadminbar') || n.closest('.cookiepile-root'))) { return true; }
+		var r = n.getBoundingClientRect();
+		return r.width < 4 || r.height < 4;
+	}
+	/* The most common accent among the first `limit` nodes, with how many times it was seen. */
+	function tallyAccent(nodes, prop, limit) {
+		var tally = {}, best = null, bestN = 0, i, c, h;
+		for (i = 0; i < nodes.length && i < limit; i++) {
+			if (furniture(nodes[i])) { continue; }
+			c = parseColor(w.getComputedStyle(nodes[i])[prop]);
+			if (!isAccent(c)) { continue; }
+			h = toHex(c);
+			tally[h] = (tally[h] || 0) + 1;
+			if (tally[h] > bestN) { bestN = tally[h]; best = c; }
+		}
+		return { color: best, count: bestN };
+	}
 	function siteAccent() {
-		var i, c, nodes;
+		var i, c;
 		/*
 		 * 1. the theme's own palette. Read from body, not from html: custom properties inherit, so
 		 * body sees everything html declares AND everything the theme puts on body itself, which is
@@ -152,24 +177,22 @@
 			c = parseColor(cs.getPropertyValue(props[i]));
 			if (isAccent(c)) { return c; }
 		}
-		/* 2. a prominent button's fill */
-		nodes = d.querySelectorAll('.wp-block-button__link, .wp-element-button, .elementor-button, a.button, .button, .btn, .btn-primary, input[type="submit"], button[type="submit"]');
-		for (i = 0; i < nodes.length && i < 12; i++) {
-			c = parseColor(w.getComputedStyle(nodes[i]).backgroundColor);
-			if (isAccent(c)) { return c; }
-		}
-		/* 3. a link's color, from the content first and then from anywhere on the page */
-		nodes = d.querySelectorAll('main a[href], article a[href], .entry-content a[href], header a[href], nav a[href]');
-		for (i = 0; i < nodes.length && i < 16; i++) {
-			c = parseColor(w.getComputedStyle(nodes[i]).color);
-			if (isAccent(c)) { return c; }
-		}
-		nodes = d.querySelectorAll('a[href]');
-		for (i = 0; i < nodes.length && i < 24; i++) {
-			if (nodes[i].closest && nodes[i].closest('.cookiepile-root')) { continue; }
-			c = parseColor(w.getComputedStyle(nodes[i]).color);
-			if (isAccent(c)) { return c; }
-		}
+		/*
+		 * 2. a prominent button's fill. A filled button in a color is a deliberate choice, so one is
+		 * enough, but the most common fill wins when they disagree.
+		 */
+		var hit = tallyAccent(d.querySelectorAll('.wp-block-button__link, .wp-element-button, .elementor-button, a.button, .button, .btn, .btn-primary, input[type="submit"], button[type="submit"]'), 'backgroundColor', 16);
+		if (hit.count >= 1) { return hit.color; }
+		/*
+		 * 3. the color the page gives its links, and it has to be the page's habit, not one link.
+		 * TWO occurrences minimum, because a single colored link is usually not the site's color at
+		 * all: on one real site the only colored link anywhere was a red "smaller text" control in an
+		 * accessibility widget in the footer, so every inner page came out red while the front page,
+		 * which has no such link, came out blue from the admin bar. Whatever is picked has to be the
+		 * same on every page of the site or the banner changes color as the visitor walks around.
+		 */
+		hit = tallyAccent(d.querySelectorAll('a[href]'), 'color', 120);
+		if (hit.count >= 2) { return hit.color; }
 		return null;
 	}
 	/*

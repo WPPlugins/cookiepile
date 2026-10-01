@@ -72,9 +72,6 @@ html.cookiepile-lock { overflow: hidden; }
 .cookiepile-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 14px; }
 .cookiepile-root .cookiepile-btn:hover { filter: brightness(1.08); }
 .cookiepile-actions-prefs { align-items: center; margin-block-start: 18px; }
-/* Save sits alone on the start side and pushes Reject and Accept to the end. Doubled class because
- * the hardened button rules pin margin: 0, and that outranks a single class. */
-.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save { margin-inline-end: auto; }
 .cookiepile-layout-bar .cookiepile-actions { margin-block-start: 0; }
 /*
  * Hardened the way the switches and the floating button are, and for the same reason: a theme or a
@@ -118,6 +115,18 @@ html.cookiepile-lock { overflow: hidden; }
 .cookiepile-root.cookiepile-theme-dark button.cookiepile-btn-secondary.cookiepile-btn-secondary:focus,
 .cookiepile-root.cookiepile-theme-dark button.cookiepile-btn-secondary.cookiepile-btn-secondary:active {
 	border-color: rgba(255, 255, 255, .34);
+}
+/*
+ * Save sits alone on the start side and pushes Reject and Accept to the end. It has to out-rank the
+ * hardened rules above ON EVERY STATE, not just at rest: those pin `margin: 0`, and the :hover one
+ * ties on specificity and wins by coming later, so without the :hover selector here the two buttons
+ * slid across the dialog the moment the pointer touched Save.
+ */
+.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save,
+.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save:hover,
+.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save:focus,
+.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save:active {
+	margin-inline-end: auto;
 }
 /* Rollover, ours rather than the theme's: a fill the label still reads against, on both themes. */
 .cookiepile-root button.cookiepile-btn-secondary.cookiepile-btn-secondary:hover { background: rgba(127, 127, 127, .14); }
@@ -211,8 +220,12 @@ button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen:focus {
 	border: 1px solid var(--cookiepile-line, rgba(127, 127, 127, .35)); box-shadow: 0 3px 10px rgba(15, 23, 42, .16);
 	padding: 0; font-size: 0; line-height: 1; text-transform: none; letter-spacing: normal;
 }
-.cookiepile-reopen.cookiepile-side-left { inset-inline-start: 16px; }
-.cookiepile-reopen.cookiepile-side-right { inset-inline-end: 16px; }
+/* Physical, not logical, and deliberately so. Everything else in this file mirrors with the text
+ * because it IS text, but this setting is a person pointing at a corner of their screen. Logical
+ * properties turned "Left" into the right-hand corner on every RTL site, which reads as a bug no
+ * matter what the label says. */
+.cookiepile-reopen.cookiepile-side-left { left: 16px; right: auto; }
+.cookiepile-reopen.cookiepile-side-right { right: 16px; left: auto; }
 
 .cookiepile-placeholder {
 	display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
@@ -225,7 +238,10 @@ html.cookiepile-site-dark .cookiepile-placeholder { background: #1b212c; color: 
 @media (max-width: 600px) {
 	.cookiepile-banner.cookiepile-layout-bar { padding: 16px; }
 	.cookiepile-actions .cookiepile-btn { flex: 1 1 100%; }
-	.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save { margin-inline-end: 0; }
+	.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save,
+	.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save:hover,
+	.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save:focus,
+	.cookiepile-root .cookiepile-actions-prefs button.cookiepile-btn-save.cookiepile-btn-save:active { margin-inline-end: 0; }
 	.cookiepile-banner.cookiepile-layout-box { inset-inline: 10px; inset-block-end: 10px; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
