@@ -4,7 +4,7 @@ Tags: cookie consent, consent mode, gdpr, cookie banner, google tag manager
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.12
+Stable tag: 0.1.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,10 @@ The plugin's code contains the addresses of about 45 tracking services (for exam
 
 == Changelog ==
 
+= 0.1.13 =
+* Maps, charts and other embeds that a script draws on the page now show the same "blocked until you allow" box that blocked iframes show. The script was being blocked correctly, but the space the embed would have filled was left empty, so visitors saw a blank gap with nothing to click. Advanced Custom Fields map containers are recognized on their own, and any container can be marked up with data-cookiepile-embed="service-id" to get the box.
+* Allowing a category now tells the page when the newly allowed scripts have finished loading, with a cookiepile:unblocked event. A theme that draws its own map or chart can listen for that and draw it straight away, instead of the visitor having to reload the page before the embed appears.
+
 = 0.1.12 =
 * Button color source "Automatic" no longer borrows a color from things that are not your site's design. It was reading the WordPress admin bar, so a logged-in administrator could see WordPress blue, and a single colored link anywhere on a page, so a site whose only colored link was in an accessibility widget changed color from page to page. A color now has to be your theme's palette, a button fill, or a color your links actually use more than once.
 * The floating button's Left and Right settings are now literal. On right-to-left sites "Left" put the button in the right-hand corner.
@@ -183,6 +187,9 @@ The plugin's code contains the addresses of about 45 tracking services (for exam
 * First release: banner and preferences, Google Consent Mode v2, GTM dataLayer event, WP Consent API, Microsoft UET and Clarity consent, script and embed blocking, Tracking Diagnostics, cookie scanner and cookie list shortcode, consent log, settings export and import, Hebrew translation.
 
 == Upgrade Notice ==
+
+= 0.1.13 =
+Embeds drawn by a script, such as a map on a contact page, no longer leave a blank gap while they are blocked: they show the same box with a Load content button that blocked iframes show, and they appear as soon as the visitor allows the category.
 
 = 0.1.12 =
 Automatic button color stops borrowing from the admin bar and from stray links, so it stays the same on every page. The floating button's Left and Right now mean left and right on right-to-left sites too, and picking a color no longer scrolls you back to the top.

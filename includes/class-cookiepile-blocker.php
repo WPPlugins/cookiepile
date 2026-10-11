@@ -225,7 +225,8 @@ class CookiePile_Blocker {
 			return $m[0];
 		}
 		$new = preg_replace( '#\btype\s*=\s*(["\']?)[^"\'\s>]+\1#i', '', $attrs );
-		$add = ' type="text/plain" data-cookiepile-category="' . esc_attr( $cat ) . '" data-cookiepile-service="' . esc_attr( $service['id'] ) . '"';
+		// The name is carried so a placeholder for a script-drawn embed can say what is missing.
+		$add = ' type="text/plain" data-cookiepile-category="' . esc_attr( $cat ) . '" data-cookiepile-service="' . esc_attr( $service['id'] ) . '" data-cookiepile-name="' . esc_attr( $service['name'] ) . '"';
 		if ( '' !== $type ) {
 			$add .= ' data-cookiepile-type="' . esc_attr( $type ) . '"';
 		}

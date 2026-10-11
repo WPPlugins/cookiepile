@@ -233,6 +233,11 @@ button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen:focus {
 	background: #f1f3f5; color: #1f2933; border-radius: 6px; font-size: 15px;
 }
 .cookiepile-placeholder p { margin: 0; }
+/*
+ * A container for a script-drawn embed is often sized by the script, so with the script blocked it
+ * can be zero high and would clip the box it is now holding.
+ */
+.cookiepile-embed-blocked { min-height: 200px; }
 html.cookiepile-site-dark .cookiepile-placeholder { background: #1b212c; color: #e7ebf2; }
 
 @media (max-width: 600px) {

@@ -6,9 +6,9 @@
 # build-cookiepile.sh runs it on every build. Built from the FULL (premium) tree on purpose.
 msgid ""
 msgstr ""
-"Project-Id-Version: CookiePile 0.1.12\n"
+"Project-Id-Version: CookiePile 0.1.13\n"
 "Report-Msgid-Bugs-To: https://cookiepile.com/support/\n"
-"POT-Creation-Date: 2026-09-28 19:12+0000\n"
+"POT-Creation-Date: 2026-10-11 20:08+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -131,7 +131,7 @@ msgstr ""
 msgid "Allowed statistics"
 msgstr ""
 
-#: includes/class-cookiepile-consent-mode.php:160
+#: includes/class-cookiepile-consent-mode.php:163
 msgid "Always on"
 msgstr ""
 
@@ -271,7 +271,7 @@ msgstr ""
 msgid "Client-ready report"
 msgstr ""
 
-#: includes/class-cookiepile-consent-mode.php:158
+#: includes/class-cookiepile-consent-mode.php:161
 msgid "Close"
 msgstr ""
 
@@ -315,7 +315,7 @@ msgstr ""
 msgid "Cookie banner and preferences dialog, the site icon or theme logo, automatic light or dark colors"
 msgstr ""
 
-#: includes/class-cookiepile-consent-mode.php:155
+#: includes/class-cookiepile-consent-mode.php:158
 msgid "Cookie consent by CookiePile"
 msgstr ""
 
@@ -339,7 +339,7 @@ msgstr ""
 msgid "Cookie scanner and cookie list shortcode"
 msgstr ""
 
-#: includes/class-cookiepile-consent-mode.php:159 includes/class-cookiepile-shortcodes.php:30
+#: includes/class-cookiepile-consent-mode.php:162 includes/class-cookiepile-shortcodes.php:30
 msgid "Cookie settings"
 msgstr ""
 
@@ -615,7 +615,7 @@ msgstr ""
 msgid "Load addresses from the sitemap"
 msgstr ""
 
-#: includes/class-cookiepile-consent-mode.php:161
+#: includes/class-cookiepile-consent-mode.php:164
 msgid "Load content"
 msgstr ""
 
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "Third-party addresses CookiePile does not know yet (add them under Blocking if they track visitors)"
 msgstr ""
 
-#: includes/class-cookiepile-consent-mode.php:163
+#: includes/class-cookiepile-consent-mode.php:166
 msgid "This content is blocked until you allow %s cookies."
 msgstr ""
 

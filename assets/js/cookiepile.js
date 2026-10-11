@@ -304,8 +304,8 @@
 	}
 
 	/* ---------- unblocking ---------- */
-	function runQueue(list, i) {
-		if (i >= list.length) { return; }
+	function runQueue(list, i, done) {
+		if (i >= list.length) { if (done) { done(); } return; }
 		var old = list[i];
 		var s = api.createElement ? api.createElement('script') : d.createElement('script');
 		for (var a = 0; a < old.attributes.length; a++) {
@@ -318,7 +318,7 @@
 		s.setAttribute('data-cookiepile-ran', '1');
 		var src = old.getAttribute('data-cookiepile-src');
 		if (src) {
-			var next = function () { runQueue(list, i + 1); };
+			var next = function () { runQueue(list, i + 1, done); };
 			s.onload = next;
 			s.onerror = next;
 			s.src = src;
@@ -326,16 +326,29 @@
 		} else {
 			s.text = old.text || old.textContent;
 			old.parentNode.replaceChild(s, old);
-			runQueue(list, i + 1);
+			runQueue(list, i + 1, done);
 		}
 	}
 	function unblock(granted) {
 		var q = d.querySelectorAll('script[type="text/plain"][data-cookiepile-category]');
 		var list = [];
+		var cats = [], svcs = [];
 		for (var i = 0; i < q.length; i++) {
-			if (granted[q[i].getAttribute('data-cookiepile-category')]) { list.push(q[i]); }
+			var qc = q[i].getAttribute('data-cookiepile-category');
+			if (!granted[qc]) { continue; }
+			list.push(q[i]);
+			if (cats.indexOf(qc) < 0) { cats.push(qc); }
+			var qs = q[i].getAttribute('data-cookiepile-service');
+			if (qs && svcs.indexOf(qs) < 0) { svcs.push(qs); }
 		}
-		runQueue(list, 0);
+		/*
+		 * The queue is asynchronous: a script with a src finishes loading long after unblock()
+		 * returns, and by then the theme's own DOM-ready init has already run and found nothing.
+		 * cookiepile:consent fires too early to be useful for that, so announce the END of the
+		 * queue separately. A theme listens for cookiepile:unblocked and initializes there instead
+		 * of polling for a global or waiting for the visitor to reload.
+		 */
+		runQueue(list, 0, function () { announceRan(cats, svcs); });
 		var frames = d.querySelectorAll('iframe[data-cookiepile-src]');
 		for (var f = 0; f < frames.length; f++) {
 			var fr = frames[f];
@@ -350,16 +363,24 @@
 				placeholder(fr, cat);
 			}
 		}
+		embeds(granted);
 	}
-	function placeholder(fr, cat) {
-		var prev = fr.previousSibling;
-		if (prev && prev.className === 'cookiepile-placeholder') { return; }
-		var box = el('div', { 'class': 'cookiepile-placeholder' });
-		var wdt = fr.getAttribute('width');
-		var hgt = fr.getAttribute('height');
-		if (wdt && /^\d+$/.test(wdt)) { box.style.maxWidth = wdt + 'px'; }
-		if (hgt && /^\d+$/.test(hgt)) { box.style.minHeight = Math.min(parseInt(hgt, 10), 480) + 'px'; }
-		var name = fr.getAttribute('data-cookiepile-name') || '';
+	function announceRan(cats, svcs) {
+		var detail = { categories: cats, services: svcs };
+		var ev;
+		try { ev = new w.CustomEvent('cookiepile:unblocked', { detail: detail }); } catch (e) {
+			ev = d.createEvent('CustomEvent'); ev.initCustomEvent('cookiepile:unblocked', false, false, detail);
+		}
+		d.dispatchEvent(ev);
+	}
+
+	/* ---------- placeholders ---------- */
+	/*
+	 * Shared box. An iframe embed is replaced by one of these; a script-drawn embed gets one inside
+	 * its own container, because the container is all that is left of it.
+	 */
+	function phBox(cat, name) {
+		var box = el('div', { 'class': 'cookiepile-placeholder', 'data-cookiepile-ph': cat });
 		box.appendChild(el('p', null, (name ? name + ': ' : '') + fmt(UI.blocked, catLabel(cat))));
 		var b = el('button', { type: 'button', 'class': 'cookiepile-btn cookiepile-btn-primary' }, UI.load);
 		b.addEventListener('click', function () {
@@ -368,8 +389,63 @@
 			decide(g, 'custom');
 		});
 		box.appendChild(b);
+		return box;
+	}
+	function placeholder(fr, cat) {
+		var prev = fr.previousSibling;
+		if (prev && prev.className === 'cookiepile-placeholder') { return; }
+		var box = phBox(cat, fr.getAttribute('data-cookiepile-name') || '');
+		var wdt = fr.getAttribute('width');
+		var hgt = fr.getAttribute('height');
+		if (wdt && /^\d+$/.test(wdt)) { box.style.maxWidth = wdt + 'px'; }
+		if (hgt && /^\d+$/.test(hgt)) { box.style.minHeight = Math.min(parseInt(hgt, 10), 480) + 'px'; }
 		fr.style.display = 'none';
 		fr.parentNode.insertBefore(box, fr);
+	}
+	/*
+	 * Script-drawn embeds. Blocking the script leaves the container the theme printed for it, empty
+	 * and usually still holding its height: a silent hole in the page with nothing to click. There
+	 * is no src to swap and no iframe to hide, so the only handle is the container, and only the
+	 * site knows which element that is. Hence the opt-in attribute, plus the handful of containers
+	 * common enough to recognize without being told.
+	 */
+	var EMBED_SELECTORS = { 'google-maps': '.acf-map' };
+	function embedTargets(id) {
+		if (!/^[a-z0-9_.-]+$/i.test(id)) { return []; }
+		var sel = '[data-cookiepile-embed="' + id + '"]';
+		if (EMBED_SELECTORS[id]) { sel += ', ' + EMBED_SELECTORS[id]; }
+		try { return d.querySelectorAll(sel); } catch (e) { return []; }
+	}
+	function embeds(granted) {
+		if (!C.ph) { return; }
+		/*
+		 * Clear first. A re-injected script drops its data-cookiepile-* attributes, so once a
+		 * category is granted there is nothing left in the DOM that names it: the box has to carry
+		 * its own category to be findable again.
+		 */
+		var done = d.querySelectorAll('.cookiepile-embed-box');
+		for (var i = 0; i < done.length; i++) {
+			var box = done[i];
+			if (!granted[box.getAttribute('data-cookiepile-ph')] || !box.parentNode) { continue; }
+			box.parentNode.classList.remove('cookiepile-embed-blocked');
+			box.parentNode.removeChild(box);
+		}
+		var q = d.querySelectorAll('script[type="text/plain"][data-cookiepile-service]');
+		var seen = {};
+		for (var s = 0; s < q.length; s++) {
+			var id = q[s].getAttribute('data-cookiepile-service');
+			var cat = q[s].getAttribute('data-cookiepile-category');
+			if (!id || seen[id] || granted[cat]) { continue; }
+			seen[id] = 1;
+			var t = embedTargets(id);
+			for (var j = 0; j < t.length; j++) {
+				if (t[j].querySelector('.cookiepile-embed-box')) { continue; }
+				var box2 = phBox(cat, q[s].getAttribute('data-cookiepile-name') || '');
+				box2.setAttribute('class', 'cookiepile-placeholder cookiepile-embed-box');
+				t[j].classList.add('cookiepile-embed-blocked');
+				t[j].appendChild(box2);
+			}
+		}
 	}
 
 	/* ---------- decisions ---------- */

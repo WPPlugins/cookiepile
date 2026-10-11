@@ -133,6 +133,9 @@ class CookiePile_Consent_Mode {
 				'map'    => self::google_map(),
 			),
 			'bl'     => CookiePile_Blocker::js_rules(),
+			// The PHP side of this setting only gated iframe rewriting. The browser needs it too,
+			// for the containers of script-drawn embeds, which no rewrite can reach.
+			'ph'     => CookiePile_Settings::get( 'blocking.placeholders', 1 ) ? 1 : 0,
 			'ui'     => array(
 				'layout'   => $s['banner']['layout'],
 				'position' => $s['banner']['position'],
