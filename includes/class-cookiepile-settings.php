@@ -46,6 +46,8 @@ class CookiePile_Settings {
 				'policy_label'  => __( 'Cookie policy', 'cookiepile' ),
 				'reopen_icon'   => 1,
 				'reopen_side'   => 'left',
+				'reopen_x'      => 16,
+				'reopen_y'      => 16,
 				'reject_equal'  => 1,
 				'logo'          => 'cookiepile',
 				'logo_url'      => '',
@@ -127,6 +129,8 @@ class CookiePile_Settings {
 			array( 'tab' => 'banner', 'path' => 'banner.reject_equal', 'type' => 'checkbox', 'label' => __( 'Give "Reject all" the same prominence as "Accept all"', 'cookiepile' ), 'help' => __( 'Recommended. EU regulators and the Israeli Privacy Protection Authority treat a hidden or weaker reject option as a dark pattern.', 'cookiepile' ) ),
 			array( 'tab' => 'banner', 'path' => 'banner.reopen_icon', 'type' => 'checkbox', 'label' => __( 'Show a small floating button so visitors can change their choice', 'cookiepile' ), 'help' => __( 'Withdrawing consent must be as easy as giving it. If you turn this off, add the [cookiepile_preferences] shortcode to your footer.', 'cookiepile' ) ),
 			array( 'tab' => 'banner', 'path' => 'banner.reopen_side', 'type' => 'select', 'label' => __( 'Floating button side', 'cookiepile' ), 'options' => array( 'left' => __( 'Left', 'cookiepile' ), 'right' => __( 'Right', 'cookiepile' ) ) ),
+			array( 'tab' => 'banner', 'path' => 'banner.reopen_x', 'type' => 'number', 'label' => __( 'Floating button distance from that side (px)', 'cookiepile' ), 'min' => 0, 'max' => 400, 'help' => __( 'Measured from whichever side you chose above, so it follows the setting rather than the text direction.', 'cookiepile' ) ),
+			array( 'tab' => 'banner', 'path' => 'banner.reopen_y', 'type' => 'number', 'label' => __( 'Floating button distance from the bottom (px)', 'cookiepile' ), 'min' => 0, 'max' => 400, 'help' => __( 'Raise it to clear a chat bubble, a back to top button or anything else already sitting in that corner.', 'cookiepile' ) ),
 			/*
 			 * The cookie icon is the default. The options below are always present, so a site can
 			 * always take the icon off its own front end in one click. A custom image address is

@@ -6,9 +6,9 @@
 # build-cookiepile.sh runs it on every build. Built from the FULL (premium) tree on purpose.
 msgid ""
 msgstr ""
-"Project-Id-Version: CookiePile 0.1.13\n"
+"Project-Id-Version: CookiePile 0.1.14\n"
 "Report-Msgid-Bugs-To: https://cookiepile.com/support/\n"
-"POT-Creation-Date: 2026-10-11 20:08+0000\n"
+"POT-Creation-Date: 2026-11-27 22:34+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -63,7 +63,7 @@ msgstr ""
 msgid "Accept all"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:121
+#: includes/class-cookiepile-settings.php:123
 msgid "Accept button"
 msgstr ""
 
@@ -87,15 +87,15 @@ msgstr ""
 msgid "Add service"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:157
+#: includes/class-cookiepile-settings.php:161
 msgid "Adds the consent default to the very top of <head>, before any Google tag, and sends an update when the visitor chooses. Works with gtag.js, Google Tag Manager and Site Kit."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:158
+#: includes/class-cookiepile-settings.php:162
 msgid "Advanced keeps modeled conversions in Google Ads and GA4. Basic sends nothing at all before consent. Your legal advisor can tell you which fits your situation."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:158
+#: includes/class-cookiepile-settings.php:162
 msgid "Advanced: Google tags load, send cookieless signals until consent"
 msgstr ""
 
@@ -147,27 +147,27 @@ msgstr ""
 msgid "Another consent tool is also active: %s. Two banners send conflicting signals. Keep one."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:139
+#: includes/class-cookiepile-settings.php:143
 msgid "Automatic looks for your theme's own accent color in the visitor browser (theme palette first, then a button, then a link) and uses it, picking readable button text to go with it. If it finds nothing, the button color below is used."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:136
+#: includes/class-cookiepile-settings.php:140
 msgid "Automatic reads the page background in the visitor browser and picks a light or dark banner. The button color below is used in every mode."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:136
+#: includes/class-cookiepile-settings.php:140
 msgid "Automatic: light or dark, to match the site"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:139
+#: includes/class-cookiepile-settings.php:143
 msgid "Automatic: match the site"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:135
+#: includes/class-cookiepile-settings.php:139
 msgid "Automatic: the site icon, or the theme logo"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:137
+#: includes/class-cookiepile-settings.php:141
 msgid "Background color"
 msgstr ""
 
@@ -179,7 +179,7 @@ msgstr ""
 msgid "Banner texts in the site language"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:158
+#: includes/class-cookiepile-settings.php:162
 msgid "Basic: Google tags are blocked until consent"
 msgstr ""
 
@@ -187,7 +187,7 @@ msgstr ""
 msgid "Before any choice"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:167
+#: includes/class-cookiepile-settings.php:171
 msgid "Block known tracking scripts until the visitor consents"
 msgstr ""
 
@@ -195,7 +195,7 @@ msgstr ""
 msgid "Blocking"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:112
+#: includes/class-cookiepile-settings.php:114
 msgid "Bottom"
 msgstr ""
 
@@ -203,15 +203,15 @@ msgstr ""
 msgid "Browser"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:140
+#: includes/class-cookiepile-settings.php:144
 msgid "Button color"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:139
+#: includes/class-cookiepile-settings.php:143
 msgid "Button color source"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:141
+#: includes/class-cookiepile-settings.php:145
 msgid "Button text color"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:117
+#: includes/class-cookiepile-settings.php:119
 msgid "Center dialog"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgstr ""
 msgid "Chose per category"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:164
+#: includes/class-cookiepile-settings.php:168
 msgid "Clarity requires a consent signal for visitors from the EEA, UK and Switzerland."
 msgstr ""
 
@@ -275,11 +275,11 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:136
+#: includes/class-cookiepile-settings.php:140
 msgid "Colors"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:171
+#: includes/class-cookiepile-settings.php:175
 msgid "Comma-separated, for example 12, 40. The cookie policy page is always excluded."
 msgstr ""
 
@@ -287,7 +287,7 @@ msgstr ""
 msgid "Consent ID"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:158
+#: includes/class-cookiepile-settings.php:162
 msgid "Consent Mode type"
 msgstr ""
 
@@ -307,7 +307,7 @@ msgstr ""
 msgid "Consent signals"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:175
+#: includes/class-cookiepile-settings.php:179
 msgid "Consent version"
 msgstr ""
 
@@ -327,7 +327,7 @@ msgstr ""
 msgid "Cookie policy"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:125
+#: includes/class-cookiepile-settings.php:127
 msgid "Cookie policy page"
 msgstr ""
 
@@ -367,11 +367,11 @@ msgstr ""
 msgid "Cookies found"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:117
+#: includes/class-cookiepile-settings.php:119
 msgid "Corner box"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:142
+#: includes/class-cookiepile-settings.php:146
 msgid "Corner radius (px)"
 msgstr ""
 
@@ -387,7 +387,7 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:136
+#: includes/class-cookiepile-settings.php:140
 msgid "Custom background and text colors"
 msgstr ""
 
@@ -399,7 +399,7 @@ msgstr ""
 msgid "Custom logo address"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:136
+#: includes/class-cookiepile-settings.php:140
 msgid "Dark"
 msgstr ""
 
@@ -411,7 +411,7 @@ msgstr ""
 msgid "Date (UTC)"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:176
+#: includes/class-cookiepile-settings.php:180
 msgid "Delete all CookiePile data when the plugin is deleted"
 msgstr ""
 
@@ -419,11 +419,11 @@ msgstr ""
 msgid "Diagnostics not run yet"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:171
+#: includes/class-cookiepile-settings.php:175
 msgid "Do not show the banner on these page IDs"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:172
+#: includes/class-cookiepile-settings.php:176
 msgid "Do not show the banner to logged-in users with these roles"
 msgstr ""
 
@@ -467,11 +467,19 @@ msgstr ""
 msgid "Feature"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:129
+#: includes/class-cookiepile-settings.php:132
+msgid "Floating button distance from that side (px)"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:133
+msgid "Floating button distance from the bottom (px)"
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:131
 msgid "Floating button side"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:143
+#: includes/class-cookiepile-settings.php:147
 msgid "Font size"
 msgstr ""
 
@@ -479,7 +487,7 @@ msgstr ""
 msgid "For a tracking script CookiePile does not know yet. Enter part of its address; CookiePile then holds it back until the category is allowed."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:118
+#: includes/class-cookiepile-settings.php:120
 msgid "For the corner box, bottom is used."
 msgstr ""
 
@@ -491,7 +499,7 @@ msgstr ""
 msgid "Free vs Pro"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:117
+#: includes/class-cookiepile-settings.php:119
 msgid "Full-width bar"
 msgstr ""
 
@@ -511,7 +519,7 @@ msgstr ""
 msgid "Generated by CookiePile. This report checks technical behavior; it is not legal advice."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:127
+#: includes/class-cookiepile-settings.php:129
 msgid "Give \"Reject all\" the same prominence as \"Accept all\""
 msgstr ""
 
@@ -531,7 +539,7 @@ msgstr ""
 msgid "Handling"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:66
+#: includes/class-cookiepile-settings.php:68
 msgid "Help us understand how visitors use the site, so we can improve it."
 msgstr ""
 
@@ -559,11 +567,11 @@ msgstr ""
 msgid "Israel"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:173
+#: includes/class-cookiepile-settings.php:177
 msgid "Keep a consent log on this site"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:174
+#: includes/class-cookiepile-settings.php:178
 msgid "Keep log entries for (days)"
 msgstr ""
 
@@ -595,19 +603,19 @@ msgstr ""
 msgid "Last scanned: %s"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:117
+#: includes/class-cookiepile-settings.php:119
 msgid "Layout"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:129
+#: includes/class-cookiepile-settings.php:131
 msgid "Left"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:136
+#: includes/class-cookiepile-settings.php:140
 msgid "Light"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:125
+#: includes/class-cookiepile-settings.php:127
 msgid "Linked from the banner. The banner is not shown on this page, so visitors can read it first."
 msgstr ""
 
@@ -631,23 +639,27 @@ msgstr ""
 msgid "Loads, follows consent signals"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:135
+#: includes/class-cookiepile-settings.php:139
 msgid "Logo"
 msgstr ""
 
-#: includes/class-cookiepile-admin.php:497 includes/class-cookiepile-settings.php:67
+#: includes/class-cookiepile-admin.php:497 includes/class-cookiepile-settings.php:69
 msgid "Marketing"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:154
+#: includes/class-cookiepile-settings.php:158
 msgid "Marketing: description"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:153
+#: includes/class-cookiepile-settings.php:157
 msgid "Marketing: name"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:120
+#: includes/class-cookiepile-settings.php:132
+msgid "Measured from whichever side you chose above, so it follows the setting rather than the text direction."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:122
 msgid "Message"
 msgstr ""
 
@@ -683,15 +695,15 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: includes/class-cookiepile-admin.php:494 includes/class-cookiepile-settings.php:69
+#: includes/class-cookiepile-admin.php:494 includes/class-cookiepile-settings.php:71
 msgid "Necessary"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:148
+#: includes/class-cookiepile-settings.php:152
 msgid "Necessary: description"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:147
+#: includes/class-cookiepile-settings.php:151
 msgid "Necessary: name"
 msgstr ""
 
@@ -707,7 +719,7 @@ msgstr ""
 msgid "No entries yet."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:135
+#: includes/class-cookiepile-settings.php:139
 msgid "No logo"
 msgstr ""
 
@@ -727,7 +739,7 @@ msgstr ""
 msgid "No tracking requests were seen in your browser. Some plugins hide tags from logged-in administrators; the page source check above covers those."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:140
+#: includes/class-cookiepile-settings.php:144
 msgid "Not in use: Button color source is set to Automatic, so the color is taken from your theme. Switch it to \"Use the button color below\" to choose your own."
 msgstr ""
 
@@ -739,11 +751,11 @@ msgstr ""
 msgid "OK"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:176
+#: includes/class-cookiepile-settings.php:180
 msgid "Off by default, so deleting and reinstalling never loses your settings or your consent log."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:144
+#: includes/class-cookiepile-settings.php:148
 msgid "Off by default. Nothing is shown to your visitors unless you switch this on. It appears only inside the preferences dialog, never on the banner itself."
 msgstr ""
 
@@ -799,7 +811,7 @@ msgstr ""
 msgid "Part of a script address, not code."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:161
+#: includes/class-cookiepile-settings.php:165
 msgid "Pass ad click info through URLs while cookies are denied (url_passthrough)"
 msgstr ""
 
@@ -807,27 +819,27 @@ msgstr ""
 msgid "Pixels"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:126
+#: includes/class-cookiepile-settings.php:128
 msgid "Policy link text"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:118
+#: includes/class-cookiepile-settings.php:120
 msgid "Position"
 msgstr ""
 
-#: includes/class-cookiepile-admin.php:495 includes/class-cookiepile-settings.php:43 includes/class-cookiepile-settings.php:63
+#: includes/class-cookiepile-admin.php:495 includes/class-cookiepile-settings.php:43 includes/class-cookiepile-settings.php:65
 msgid "Preferences"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:123
+#: includes/class-cookiepile-settings.php:125
 msgid "Preferences button"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:150
+#: includes/class-cookiepile-settings.php:154
 msgid "Preferences: description"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:149
+#: includes/class-cookiepile-settings.php:153
 msgid "Preferences: name"
 msgstr ""
 
@@ -847,19 +859,23 @@ msgstr ""
 msgid "Provider"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:162
+#: includes/class-cookiepile-settings.php:166
 msgid "Push a cookiepile_consent_update event to the dataLayer"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:175
+#: includes/class-cookiepile-settings.php:133
+msgid "Raise it to clear a chat bubble, a back to top button or anything else already sitting in that corner."
+msgstr ""
+
+#: includes/class-cookiepile-settings.php:179
 msgid "Raise this number when your cookie use changes. Every visitor is asked again."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:127
+#: includes/class-cookiepile-settings.php:129
 msgid "Recommended. EU regulators and the Israeli Privacy Protection Authority treat a hidden or weaker reject option as a dark pattern."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:160
+#: includes/class-cookiepile-settings.php:164
 msgid "Redact ads data while ad_storage is denied (ads_data_redaction)"
 msgstr ""
 
@@ -879,7 +895,7 @@ msgstr ""
 msgid "Reject all"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:122
+#: includes/class-cookiepile-settings.php:124
 msgid "Reject button"
 msgstr ""
 
@@ -887,7 +903,7 @@ msgstr ""
 msgid "Rejected all"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:64
+#: includes/class-cookiepile-settings.php:66
 msgid "Remember choices you make, such as language or region."
 msgstr ""
 
@@ -895,15 +911,15 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:168
+#: includes/class-cookiepile-settings.php:172
 msgid "Replace blocked video and map embeds with a click-to-load placeholder"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:70
+#: includes/class-cookiepile-settings.php:72
 msgid "Required for the site to work. These cannot be switched off."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:129
+#: includes/class-cookiepile-settings.php:131
 msgid "Right"
 msgstr ""
 
@@ -919,7 +935,7 @@ msgstr ""
 msgid "Running..."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:124
+#: includes/class-cookiepile-settings.php:126
 msgid "Save button"
 msgstr ""
 
@@ -951,7 +967,7 @@ msgstr ""
 msgid "Script and embed blocking"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:167
+#: includes/class-cookiepile-settings.php:171
 msgid "Scripts from the services listed below are held back until their category is allowed. In Advanced Consent Mode, Google and Microsoft tags are not blocked, because they respect the consent signals themselves."
 msgstr ""
 
@@ -963,15 +979,15 @@ msgstr ""
 msgid "See Pro plans"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:157
+#: includes/class-cookiepile-settings.php:161
 msgid "Send Google Consent Mode v2 signals"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:163
+#: includes/class-cookiepile-settings.php:167
 msgid "Send Microsoft Advertising (UET) consent"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:164
+#: includes/class-cookiepile-settings.php:168
 msgid "Send Microsoft Clarity consent (ConsentV2)"
 msgstr ""
 
@@ -1011,19 +1027,19 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:144
+#: includes/class-cookiepile-settings.php:148
 msgid "Show a small \"Cookie consent by CookiePile\" line in the preferences dialog"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:128
+#: includes/class-cookiepile-settings.php:130
 msgid "Show a small floating button so visitors can change their choice"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:135
+#: includes/class-cookiepile-settings.php:139
 msgid "Shown on the banner and in the preferences dialog. The small floating button always shows the cookie icon."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:135
+#: includes/class-cookiepile-settings.php:139
 msgid "Site icon"
 msgstr ""
 
@@ -1035,23 +1051,23 @@ msgstr ""
 msgid "Start a 14-day free trial"
 msgstr ""
 
-#: includes/class-cookiepile-admin.php:496 includes/class-cookiepile-settings.php:65
+#: includes/class-cookiepile-admin.php:496 includes/class-cookiepile-settings.php:67
 msgid "Statistics"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:152
+#: includes/class-cookiepile-settings.php:156
 msgid "Statistics: description"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:151
+#: includes/class-cookiepile-settings.php:155
 msgid "Statistics: name"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:173
+#: includes/class-cookiepile-settings.php:177
 msgid "Stores a random consent ID, the choice, the policy version, the date and a salted hash of a shortened IP address. Nothing is sent anywhere."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:138
+#: includes/class-cookiepile-settings.php:142
 msgid "Text color"
 msgstr ""
 
@@ -1071,7 +1087,7 @@ msgstr ""
 msgid "The consent default is printed before the first tracking tag."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:135
+#: includes/class-cookiepile-settings.php:139
 msgid "The cookie icon"
 msgstr ""
 
@@ -1095,7 +1111,7 @@ msgstr ""
 msgid "The trial needs no card. Plans for 1, 5 or 20 sites, monthly or yearly."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:135
+#: includes/class-cookiepile-settings.php:139
 msgid "Theme logo"
 msgstr ""
 
@@ -1115,11 +1131,11 @@ msgstr ""
 msgid "TikTok Pixel consent API"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:119
+#: includes/class-cookiepile-settings.php:121
 msgid "Title"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:113
+#: includes/class-cookiepile-settings.php:115
 msgid "Top"
 msgstr ""
 
@@ -1147,15 +1163,15 @@ msgstr ""
 msgid "Use different rules per region"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:162
+#: includes/class-cookiepile-settings.php:166
 msgid "Use it as a trigger in Google Tag Manager. The event carries cookiepile_statistics, cookiepile_marketing and cookiepile_preferences as true or false."
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:139
+#: includes/class-cookiepile-settings.php:143
 msgid "Use the button color below"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:68
+#: includes/class-cookiepile-settings.php:70
 msgid "Used to show relevant ads and measure how well they work."
 msgstr ""
 
@@ -1195,7 +1211,7 @@ msgstr ""
 msgid "Weekly monitoring with email alerts"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:128
+#: includes/class-cookiepile-settings.php:130
 msgid "Withdrawing consent must be as easy as giving it. If you turn this off, add the [cookiepile_preferences] shortcode to your footer."
 msgstr ""
 
@@ -1219,6 +1235,6 @@ msgstr ""
 msgid "unknown"
 msgstr ""
 
-#: includes/class-cookiepile-settings.php:159
+#: includes/class-cookiepile-settings.php:163
 msgid "wait_for_update (ms)"
 msgstr ""

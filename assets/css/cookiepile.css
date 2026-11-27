@@ -202,7 +202,8 @@ html.cookiepile-lock { overflow: hidden; }
 .cookiepile-root button.cookiepile-close.cookiepile-close:hover { opacity: 1; }
 
 .cookiepile-reopen {
-	position: fixed; z-index: 2147482999; inset-block-end: 16px;
+	position: fixed; z-index: 2147482999;
+	bottom: var(--cookiepile-reopen-y, 16px);
 	width: 40px; height: 40px; border-radius: 50%; margin: 0;
 	display: flex; align-items: center; justify-content: center;
 	background: var(--cookiepile-bg, #fff); color: var(--cookiepile-accent-line, var(--cookiepile-accent, #2f6f4f));
@@ -215,6 +216,20 @@ html.cookiepile-lock { overflow: hidden; }
 button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen,
 button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen:hover,
 button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen:focus {
+	/* POSITION BELONGS IN THIS BLOCK, not only in the plain rule above.
+	 *
+	 * Woodmart ships `:is(.btn, .button, button, [type="submit"], [type="button"]) { position: relative }`
+	 * at specificity (0,1,0), which TIES with a bare `.cookiepile-reopen` and wins on order, because
+	 * the theme's stylesheet loads after ours. The button then stopped being fixed, fell back into
+	 * normal flow at the end of the body, and `left: 16px` offset it from there instead of from the
+	 * screen. On mtmobile28.co.il it sat 8975px down the page on the right, while the setting said
+	 * left. The side was never wrong; the button was never positioned.
+	 *
+	 * Size and color were already hardened here. Position was not, which is the whole bug, and the
+	 * same theme rule is what inflated BirchToad's buttons into ovals. Any layout property this
+	 * element depends on has to live at this specificity. */
+	position: fixed; z-index: 2147482999; display: flex;
+	bottom: var(--cookiepile-reopen-y, 16px);
 	width: 40px; height: 40px; min-height: 0; min-width: 0; border-radius: 50%; margin: 0;
 	background: var(--cookiepile-bg, #fff); background-image: none; color: var(--cookiepile-accent-line, var(--cookiepile-accent, #2f6f4f));
 	border: 1px solid var(--cookiepile-line, rgba(127, 127, 127, .35)); box-shadow: 0 3px 10px rgba(15, 23, 42, .16);
@@ -224,8 +239,14 @@ button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen:focus {
  * because it IS text, but this setting is a person pointing at a corner of their screen. Logical
  * properties turned "Left" into the right-hand corner on every RTL site, which reads as a bug no
  * matter what the label says. */
-.cookiepile-reopen.cookiepile-side-left { left: 16px; right: auto; }
-.cookiepile-reopen.cookiepile-side-right { right: 16px; left: auto; }
+.cookiepile-reopen.cookiepile-reopen.cookiepile-side-left,
+button.cookiepile-reopen.cookiepile-reopen.cookiepile-side-left {
+	left: var(--cookiepile-reopen-x, 16px); right: auto;
+}
+.cookiepile-reopen.cookiepile-reopen.cookiepile-side-right,
+button.cookiepile-reopen.cookiepile-reopen.cookiepile-side-right {
+	right: var(--cookiepile-reopen-x, 16px); left: auto;
+}
 
 .cookiepile-placeholder {
 	display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;

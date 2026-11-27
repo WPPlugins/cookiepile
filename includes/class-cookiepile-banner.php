@@ -67,13 +67,17 @@ class CookiePile_Banner {
 	public static function css_vars() {
 		$b = CookiePile_Settings::get( 'banner', array() );
 		return sprintf(
-			':root{--cookiepile-bg:%1$s;--cookiepile-fg:%2$s;--cookiepile-accent:%3$s;--cookiepile-accent-fg:%4$s;--cookiepile-radius:%5$dpx;--cookiepile-font:%6$dpx;}',
+			':root{--cookiepile-bg:%1$s;--cookiepile-fg:%2$s;--cookiepile-accent:%3$s;--cookiepile-accent-fg:%4$s;--cookiepile-radius:%5$dpx;--cookiepile-font:%6$dpx;--cookiepile-reopen-x:%7$dpx;--cookiepile-reopen-y:%8$dpx;}',
 			sanitize_hex_color( $b['bg_color'] ) ? $b['bg_color'] : '#ffffff',
 			sanitize_hex_color( $b['text_color'] ) ? $b['text_color'] : '#1f2933',
 			sanitize_hex_color( $b['accent_color'] ) ? $b['accent_color'] : '#2f6f4f',
 			sanitize_hex_color( $b['accent_text'] ) ? $b['accent_text'] : '#ffffff',
 			(int) $b['radius'],
-			(int) $b['font_size']
+			(int) $b['font_size'],
+			// The offsets are clamped here as well as in the admin, because a settings import
+			// writes straight into the option and never passes through the field's min and max.
+			max( 0, min( 400, isset( $b['reopen_x'] ) ? (int) $b['reopen_x'] : 16 ) ),
+			max( 0, min( 400, isset( $b['reopen_y'] ) ? (int) $b['reopen_y'] : 16 ) )
 		);
 	}
 }
