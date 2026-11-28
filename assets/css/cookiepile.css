@@ -202,7 +202,7 @@ html.cookiepile-lock { overflow: hidden; }
 .cookiepile-root button.cookiepile-close.cookiepile-close:hover { opacity: 1; }
 
 .cookiepile-reopen {
-	position: fixed; z-index: 2147482999;
+	position: fixed; z-index: var(--cookiepile-reopen-z, 300);
 	bottom: var(--cookiepile-reopen-y, 16px);
 	width: 40px; height: 40px; border-radius: 50%; margin: 0;
 	display: flex; align-items: center; justify-content: center;
@@ -225,10 +225,18 @@ button.cookiepile-reopen.cookiepile-reopen.cookiepile-reopen:focus {
 	 * screen. On mtmobile28.co.il it sat 8975px down the page on the right, while the setting said
 	 * left. The side was never wrong; the button was never positioned.
 	 *
-	 * Size and color were already hardened here. Position was not, which is the whole bug, and the
-	 * same theme rule is what inflated BirchToad's buttons into ovals. Any layout property this
-	 * element depends on has to live at this specificity. */
-	position: fixed; z-index: 2147482999; display: flex;
+	 * Size and color were already hardened here. Position was not, which is the whole bug. Any
+	 * layout property this element depends on has to live at this specificity.
+	 *
+	 * THE STACKING ORDER IS DELIBERATELY LOW. This button is a passive control that sits on the
+	 * page for the whole visit, so a drawer, modal, lightbox or mobile menu the visitor just
+	 * opened belongs ON TOP of it. It used to sit at 2147482999, one below the maximum, which put
+	 * it over every overlay a theme has: on a Woodmart shop it floated above the open cart, whose
+	 * drawer is z-index 500 and whose dimming layer is 400. The banner and the preferences dialog
+	 * still sit near the top, because asking for consent is a blocking question; the reopen button
+	 * is not. 300 clears ordinary page content and stays under site overlays, and the Banner tab
+	 * can raise it for a theme that needs more. */
+	position: fixed; z-index: var(--cookiepile-reopen-z, 300); display: flex;
 	bottom: var(--cookiepile-reopen-y, 16px);
 	width: 40px; height: 40px; min-height: 0; min-width: 0; border-radius: 50%; margin: 0;
 	background: var(--cookiepile-bg, #fff); background-image: none; color: var(--cookiepile-accent-line, var(--cookiepile-accent, #2f6f4f));

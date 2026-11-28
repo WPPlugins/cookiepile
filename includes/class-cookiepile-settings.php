@@ -48,6 +48,7 @@ class CookiePile_Settings {
 				'reopen_side'   => 'left',
 				'reopen_x'      => 16,
 				'reopen_y'      => 16,
+				'reopen_z'      => 300,
 				'reject_equal'  => 1,
 				'logo'          => 'cookiepile',
 				'logo_url'      => '',
@@ -131,6 +132,7 @@ class CookiePile_Settings {
 			array( 'tab' => 'banner', 'path' => 'banner.reopen_side', 'type' => 'select', 'label' => __( 'Floating button side', 'cookiepile' ), 'options' => array( 'left' => __( 'Left', 'cookiepile' ), 'right' => __( 'Right', 'cookiepile' ) ) ),
 			array( 'tab' => 'banner', 'path' => 'banner.reopen_x', 'type' => 'number', 'label' => __( 'Floating button distance from that side (px)', 'cookiepile' ), 'min' => 0, 'max' => 400, 'help' => __( 'Measured from whichever side you chose above, so it follows the setting rather than the text direction.', 'cookiepile' ) ),
 			array( 'tab' => 'banner', 'path' => 'banner.reopen_y', 'type' => 'number', 'label' => __( 'Floating button distance from the bottom (px)', 'cookiepile' ), 'min' => 0, 'max' => 400, 'help' => __( 'Raise it to clear a chat bubble, a back to top button or anything else already sitting in that corner.', 'cookiepile' ) ),
+			array( 'tab' => 'banner', 'path' => 'banner.reopen_z', 'type' => 'number', 'label' => __( 'Floating button stacking order', 'cookiepile' ), 'min' => 0, 'max' => 2147482999, 'help' => __( 'The CSS z-index of the floating button. The default of 300 keeps it above your page content and below anything your theme opens over the page, such as a cart drawer or a popup. Raise it only if your theme hides the button.', 'cookiepile' ) ),
 			/*
 			 * The cookie icon is the default. The options below are always present, so a site can
 			 * always take the icon off its own front end in one click. A custom image address is

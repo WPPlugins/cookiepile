@@ -4,7 +4,7 @@ Tags: cookie consent, consent mode, gdpr, cookie banner, google tag manager
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.1.14
+Stable tag: 0.1.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,10 @@ The plugin's code contains the addresses of about 45 tracking services (for exam
 
 == Changelog ==
 
+= 0.1.15 =
+* The floating button no longer covers things your theme opens over the page. It used to sit at almost the highest stacking order a browser allows, so an open cart drawer, a popup or a mobile menu appeared behind it. It now sits above your page content and below those, which is where a button you can come back to at any time belongs. The banner and the preferences dialog are unchanged and still sit on top, because asking for consent is a blocking question.
+* New: the floating button's stacking order is a setting on the Banner tab, so a theme that needs a different value can have one. The default is 300.
+
 = 0.1.14 =
 * The floating button now stays in the corner you chose on themes that style every button on the page. Woodmart and themes like it set every button to position relative, which beat our own rule and left the button sitting at the bottom of the page content instead of floating, so a button set to Left appeared on the right at the very end of the page. Its position is now protected the same way its size and color already were.
 * New: you can set how far the floating button sits from the side and from the bottom, in pixels. Useful when a chat bubble, a back to top button or an accessibility widget already occupies that corner. The distance from the side follows the Left or Right setting rather than the text direction.
@@ -192,6 +196,9 @@ The plugin's code contains the addresses of about 45 tracking services (for exam
 * First release: banner and preferences, Google Consent Mode v2, GTM dataLayer event, WP Consent API, Microsoft UET and Clarity consent, script and embed blocking, Tracking Diagnostics, cookie scanner and cookie list shortcode, consent log, settings export and import, Hebrew translation.
 
 == Upgrade Notice ==
+
+= 0.1.15 =
+The floating button no longer sits on top of a cart drawer, a popup or a mobile menu your theme opens over the page. Its stacking order is now a setting on the Banner tab if you need a different one.
 
 = 0.1.14 =
 Fixes the floating button sitting at the bottom of the page instead of floating in the corner, on themes that style every button on the page. Adds pixel control over how far it sits from the side and from the bottom.
